@@ -1656,11 +1656,13 @@ function drawTriangleBase(phase) {
 
   // Phase 3: opposite to A (BC)
   if (phase >= 3) {
-    // angle marker at A
+    // angle marker at A (l'angle est entre AC horizontal et AB vers le haut)
+    const angAB = Math.atan2(B.y - A.y, B.x - A.x); // n\u00E9gatif car B est au-dessus
     ctx.strokeStyle = '#f59e0b';
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 2.5;
     ctx.beginPath();
-    ctx.arc(A.x, A.y, 30, -Math.atan2(B.y - A.y, B.x - A.x), 0);
+    // Arc de angAB (n\u00E9gatif) vers 0 (axe AC), sens anti-horaire dans le rep\u00E8re canvas
+    ctx.arc(A.x, A.y, 30, angAB, 0);
     ctx.stroke();
 
     ctx.strokeStyle = phase === 3 ? '#f59e0b' : '#1a1d29';
@@ -1673,8 +1675,11 @@ function drawTriangleBase(phase) {
       ctx.font = 'bold 13px "Courier New", monospace';
       ctx.fillText('OPPOS\u00C9 \u00E0 A', 595, 180);
       ctx.fillStyle = '#f59e0b';
-      ctx.font = 'bold 14px Georgia';
-      ctx.fillText('\u03B1', A.x + 30, A.y - 4);
+      ctx.font = 'bold 18px Georgia';
+      // Label sur la bissectrice de l'angle
+      const lx = A.x + 48 * Math.cos(angAB / 2);
+      const ly = A.y + 48 * Math.sin(angAB / 2) + 6;
+      ctx.fillText('\u03B1', lx, ly);
     }
   }
 
@@ -1737,14 +1742,17 @@ function drawTrigBase(cv, phase, ratioName) {
 
   // angle alpha at A
   if (phase >= 1) {
+    const angAB = Math.atan2(B.y - A.y, B.x - A.x); // n\u00E9gatif car B est au-dessus
     ctx.strokeStyle = '#f59e0b';
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.arc(A.x, A.y, 32, -Math.atan2(B.y - A.y, B.x - A.x), 0);
+    ctx.arc(A.x, A.y, 32, angAB, 0);
     ctx.stroke();
     ctx.fillStyle = '#f59e0b';
     ctx.font = 'bold 18px Georgia';
-    ctx.fillText('\u03B1', A.x + 38, A.y - 6);
+    const lx = A.x + 50 * Math.cos(angAB / 2);
+    const ly = A.y + 50 * Math.sin(angAB / 2) + 6;
+    ctx.fillText('\u03B1', lx, ly);
   }
 
   // dependant on the ratio: highlight sides based on phase
@@ -2024,12 +2032,19 @@ function makeTrigSVG(opts) {
   const A = { x: 50, y: 180 };
   const C = { x: 270, y: 180 };
   const B = { x: 270, y: 40 };
+  // Angle de A vers B (dans le rep\u00E8re SVG, y vers le bas \u2192 angle n\u00E9gatif car B est au-dessus)
+  const angAB = Math.atan2(B.y - A.y, B.x - A.x);
+  const arcEndX = A.x + 28 * Math.cos(angAB);
+  const arcEndY = A.y + 28 * Math.sin(angAB);
+  // Position du label au milieu de l'angle (bissectrice), un peu en dehors de l'arc
+  const labelX = A.x + 44 * Math.cos(angAB / 2);
+  const labelY = A.y + 44 * Math.sin(angAB / 2) + 5;
   return `
     <svg class="exo-svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
       <polygon points="${A.x},${A.y} ${C.x},${C.y} ${B.x},${B.y}" fill="#fbf8f3" stroke="#1a1d29" stroke-width="2"/>
       <rect x="${C.x - 14}" y="${C.y - 14}" width="14" height="14" fill="none" stroke="#1a1d29" stroke-width="1.5"/>
-      <path d="M ${A.x + 28} ${A.y} A 28 28 0 0 0 ${A.x + 28 * Math.cos(-Math.atan2(B.y - A.y, B.x - A.x))} ${A.y + 28 * Math.sin(-Math.atan2(B.y - A.y, B.x - A.x))}" fill="none" stroke="#f59e0b" stroke-width="2"/>
-      <text x="${A.x + 30}" y="${A.y - 4}" font-family="Georgia" font-size="16" font-weight="bold" fill="#f59e0b">${opts.angleLabel || ''}</text>
+      <path d="M ${A.x + 28} ${A.y} A 28 28 0 0 0 ${arcEndX} ${arcEndY}" fill="none" stroke="#f59e0b" stroke-width="2"/>
+      <text x="${labelX}" y="${labelY}" font-family="Georgia" font-size="16" font-weight="bold" fill="#f59e0b" text-anchor="middle">${opts.angleLabel || ''}</text>
       <text x="${A.x - 18}" y="${A.y + 6}" font-family="Georgia" font-size="16" font-weight="bold">A</text>
       <text x="${C.x + 6}" y="${C.y + 6}" font-family="Georgia" font-size="16" font-weight="bold">B</text>
       <text x="${B.x + 6}" y="${B.y - 4}" font-family="Georgia" font-size="16" font-weight="bold">C</text>
