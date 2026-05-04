@@ -1,0 +1,2775 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maths 3e &mdash; Trigonom&eacute;trie &amp; Fonctions lin&eacute;aires &middot; M. Agostini</title>
+<style>
+  /* ===== RESET ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  /* ===== VARIABLES ===== */
+  :root {
+    --paper: #fbf8f3;
+    --paper-2: #f4ede0;
+    --ink: #1a1d29;
+    --ink-soft: #4a4f5e;
+    --ink-light: #8a8f9c;
+    --leaf: #4ade80;
+    --leaf-deep: #16a34a;
+    --amber: #f59e0b;
+    --amber-deep: #b45309;
+    --coral: #ef4444;
+    --ocean: #0284c7;
+    --ocean-deep: #075985;
+    --line: rgba(26, 29, 41, 0.12);
+    --line-strong: rgba(26, 29, 41, 0.25);
+    --shadow-sm: 0 1px 2px rgba(26, 29, 41, 0.06);
+    --shadow-md: 0 4px 16px rgba(26, 29, 41, 0.08);
+    --shadow-lg: 0 12px 40px rgba(26, 29, 41, 0.12);
+    --serif: Georgia, "Times New Roman", serif;
+    --mono: "Courier New", Courier, monospace;
+  }
+
+  body {
+    font-family: var(--serif);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    min-height: 100vh;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: -1px -1px;
+  }
+
+  /* ===== HEADER GLOBAL ===== */
+  .topbar {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 4px solid var(--leaf);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--serif);
+  }
+  .brand-logo {
+    width: 42px; height: 42px;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-weight: bold;
+    font-size: 18px;
+    letter-spacing: -1px;
+    border: 3px solid var(--leaf);
+  }
+  .brand-text {
+    display: flex; flex-direction: column; line-height: 1.1;
+  }
+  .brand-title {
+    font-size: 18px; font-weight: bold; letter-spacing: 0.5px;
+  }
+  .brand-sub {
+    font-size: 11px; color: var(--leaf); text-transform: uppercase; letter-spacing: 2px;
+    margin-top: 2px;
+  }
+  .home-btn {
+    background: transparent;
+    color: var(--paper);
+    border: 1px solid var(--paper);
+    padding: 8px 18px;
+    font-family: var(--mono);
+    font-size: 13px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+  }
+  .home-btn:hover { background: var(--leaf); color: var(--ink); border-color: var(--leaf); }
+
+  /* ===== HUB / HOME ===== */
+  .hub {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+  }
+  .hub-hero {
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+  }
+  .hub-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--leaf-deep);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    padding: 6px 16px;
+    border: 1px solid var(--leaf);
+    background: rgba(74, 222, 128, 0.08);
+  }
+  .hub-title {
+    font-family: var(--serif);
+    font-size: clamp(36px, 6vw, 68px);
+    font-weight: normal;
+    line-height: 1.05;
+    margin-bottom: 16px;
+    letter-spacing: -1.5px;
+  }
+  .hub-title em {
+    font-style: italic;
+    color: var(--amber-deep);
+  }
+  .hub-subtitle {
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 640px;
+    margin: 0 auto;
+    font-style: italic;
+  }
+
+  .hub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .hub-card {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    padding: 28px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+    font-family: var(--serif);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    min-height: 220px;
+  }
+  .hub-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--accent, var(--leaf));
+  }
+  .hub-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .hub-card-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-light);
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .hub-card-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+    line-height: 1;
+  }
+  .hub-card h3 {
+    font-size: 22px;
+    font-weight: normal;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .hub-card p {
+    color: var(--ink-soft);
+    font-size: 14px;
+    flex: 1;
+  }
+  .hub-card-cta {
+    margin-top: 16px;
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent, var(--leaf-deep));
+  }
+  .hub-card-cta::after {
+    content: " &rarr;";
+    transition: margin 0.2s;
+  }
+  .hub-card:hover .hub-card-cta::after { margin-left: 6px; }
+
+  .hub-card.cours-trigo { --accent: var(--leaf-deep); }
+  .hub-card.cours-fonc  { --accent: var(--ocean-deep); }
+  .hub-card.exo-trigo   { --accent: var(--amber-deep); }
+  .hub-card.exo-fonc    { --accent: var(--ocean); }
+  .hub-card.jeu-trigo   { --accent: var(--coral); }
+  .hub-card.jeu-fonc    { --accent: var(--leaf-deep); }
+
+  .hub-footer {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* ===== SECTION GENERIQUE ===== */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ===== COURS LAYOUT ===== */
+  .cours-wrap {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: calc(100vh - 70px);
+  }
+  .cours-side {
+    background: var(--paper-2);
+    border-right: 2px solid var(--ink);
+    padding: 32px 0;
+    position: sticky;
+    top: 70px;
+    height: calc(100vh - 70px);
+    overflow-y: auto;
+  }
+  .cours-side h4 {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--ink-light);
+    padding: 0 24px;
+    margin-bottom: 16px;
+  }
+  .cours-side ul { list-style: none; }
+  .cours-side li {
+    padding: 12px 24px;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+  .cours-side li:hover { background: rgba(0,0,0,0.04); color: var(--ink); }
+  .cours-side li.active {
+    border-left-color: var(--leaf);
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: bold;
+  }
+  .cours-side li .num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-light);
+    margin-right: 8px;
+  }
+  .cours-side li.active .num { color: var(--leaf-deep); }
+
+  .cours-main {
+    padding: 0;
+  }
+  .slide {
+    min-height: calc(100vh - 70px);
+    padding: 64px 80px;
+    border-bottom: 1px dashed var(--line);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 1100px;
+  }
+  .slide-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-light);
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+  }
+  .slide h2 {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: normal;
+    line-height: 1.1;
+    margin-bottom: 32px;
+    letter-spacing: -1px;
+  }
+  .slide h2 em { color: var(--amber-deep); }
+  .slide h3 {
+    font-size: 22px;
+    margin: 24px 0 12px;
+    font-weight: bold;
+  }
+  .slide p { font-size: 17px; margin-bottom: 16px; color: var(--ink-soft); }
+  .slide p strong { color: var(--ink); font-weight: bold; }
+
+  .formula-box {
+    background: var(--paper-2);
+    border-left: 4px solid var(--leaf);
+    padding: 20px 24px;
+    margin: 20px 0;
+    font-family: var(--mono);
+    font-size: 18px;
+  }
+  .formula-box.amber { border-left-color: var(--amber); }
+  .formula-box.ocean { border-left-color: var(--ocean); }
+  .formula-box.coral { border-left-color: var(--coral); }
+  .formula-box .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--ink-light);
+    margin-bottom: 8px;
+  }
+  .formula {
+    font-family: var(--mono);
+    font-size: 20px;
+    color: var(--ink);
+    font-weight: bold;
+  }
+
+  .demo-canvas {
+    background: white;
+    border: 1px solid var(--line-strong);
+    margin: 24px 0;
+    box-shadow: var(--shadow-sm);
+  }
+  .demo-legend {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 12px 20px;
+    font-family: var(--mono);
+    font-size: 14px;
+    margin-top: -1px;
+  }
+  .demo-controls {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .demo-btn {
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    padding: 8px 16px;
+    font-family: var(--mono);
+    font-size: 12px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.15s;
+  }
+  .demo-btn:hover { background: var(--ink); color: var(--paper); }
+  .demo-btn.active { background: var(--leaf); border-color: var(--leaf); color: var(--ink); }
+
+  .keynote {
+    background: rgba(245, 158, 11, 0.12);
+    border-top: 3px solid var(--amber);
+    border-bottom: 3px solid var(--amber);
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-style: italic;
+    color: var(--ink);
+  }
+  .keynote::before {
+    content: "&#9755; ";
+    color: var(--amber-deep);
+    font-style: normal;
+    font-weight: bold;
+    margin-right: 8px;
+  }
+
+  .table-method {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 15px;
+    background: white;
+  }
+  .table-method th {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 10px 14px;
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .table-method td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  /* ===== EXERCICES ===== */
+  .exo-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+  .exo-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .exo-header .tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--amber-deep);
+    text-transform: uppercase;
+  }
+  .exo-header h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: normal;
+    margin: 12px 0;
+    letter-spacing: -1px;
+  }
+  .exo-progress {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 32px;
+  }
+  .exo-dot {
+    width: 36px; height: 8px;
+    background: var(--line-strong);
+    transition: all 0.3s;
+  }
+  .exo-dot.done { background: var(--leaf); }
+  .exo-dot.wrong { background: var(--coral); }
+  .exo-dot.current { background: var(--ink); }
+
+  .exo-card {
+    background: white;
+    border: 2px solid var(--ink);
+    padding: 32px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-md);
+  }
+  .exo-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-light);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .exo-question {
+    font-size: 20px;
+    line-height: 1.4;
+    margin-bottom: 20px;
+  }
+  .exo-svg {
+    display: block;
+    margin: 0 auto 20px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+  .exo-input-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .exo-label {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .exo-input {
+    padding: 12px 16px;
+    font-family: var(--mono);
+    font-size: 16px;
+    border: 2px solid var(--ink);
+    background: white;
+    width: 140px;
+    text-align: center;
+  }
+  .exo-input:focus {
+    outline: none;
+    border-color: var(--leaf-deep);
+    background: rgba(74, 222, 128, 0.06);
+  }
+  .exo-choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+  }
+  .exo-choice {
+    padding: 14px;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 15px;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .exo-choice:hover { background: var(--ink); color: var(--paper); }
+  .exo-choice.selected { background: var(--ocean); color: white; border-color: var(--ocean); }
+  .exo-choice.correct { background: var(--leaf); border-color: var(--leaf-deep); }
+  .exo-choice.incorrect { background: rgba(239, 68, 68, 0.15); border-color: var(--coral); color: var(--coral); }
+
+  .exo-validate {
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 14px 28px;
+    font-family: var(--mono);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 12px;
+  }
+  .exo-validate:hover:not(:disabled) { background: var(--leaf-deep); }
+  .exo-validate:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .exo-feedback {
+    margin-top: 20px;
+    padding: 16px 20px;
+    border-left: 4px solid;
+    font-size: 15px;
+    display: none;
+  }
+  .exo-feedback.show { display: block; }
+  .exo-feedback.ok { background: rgba(74, 222, 128, 0.1); border-color: var(--leaf-deep); }
+  .exo-feedback.ko { background: rgba(239, 68, 68, 0.1); border-color: var(--coral); }
+  .exo-feedback strong { display: block; margin-bottom: 6px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+
+  .exo-final {
+    text-align: center;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 48px 24px;
+    margin-top: 24px;
+  }
+  .exo-final h2 {
+    font-size: 36px;
+    font-weight: normal;
+    margin-bottom: 12px;
+    color: var(--leaf);
+  }
+  .exo-final .score-big {
+    font-family: var(--mono);
+    font-size: 64px;
+    color: var(--paper);
+    margin: 16px 0;
+  }
+  .exo-final .restart {
+    background: var(--leaf);
+    color: var(--ink);
+    border: none;
+    padding: 14px 32px;
+    font-family: var(--mono);
+    font-size: 14px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 16px;
+  }
+
+  /* ===== JEUX ===== */
+  .game-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 24px 60px;
+  }
+  .game-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .game-header h1 {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: normal;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+  .game-header h1 em { color: var(--coral); font-style: italic; }
+  .game-header p { color: var(--ink-soft); font-style: italic; }
+
+  .game-hud {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 16px;
+  }
+  .game-stat {
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.15);
+  }
+  .game-stat:last-child { border-right: none; }
+  .game-stat .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--leaf);
+    margin-bottom: 4px;
+  }
+  .game-stat .value {
+    font-family: var(--mono);
+    font-size: 24px;
+    color: var(--paper);
+  }
+  .game-stat .value.hearts { letter-spacing: 4px; color: var(--coral); }
+
+  .game-board {
+    background: white;
+    border: 2px solid var(--ink);
+    padding: 32px;
+    box-shadow: var(--shadow-lg);
+    min-height: 380px;
+  }
+  .game-start, .game-over {
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .game-start h2, .game-over h2 {
+    font-size: 32px;
+    font-weight: normal;
+    margin-bottom: 12px;
+  }
+  .game-start p, .game-over p {
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .game-btn {
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 16px 36px;
+    font-family: var(--mono);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 12px;
+  }
+  .game-btn:hover {
+    background: var(--leaf);
+    color: var(--ink);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .game-btn.coral { background: var(--coral); }
+  .game-btn.coral:hover { background: var(--leaf); }
+
+  .game-question {
+    font-size: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    line-height: 1.4;
+  }
+  .game-question strong {
+    font-family: var(--mono);
+    color: var(--coral);
+  }
+  .game-svg-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+  }
+  .game-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .game-option {
+    padding: 18px;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 18px;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .game-option:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+  .game-option.right { background: var(--leaf); border-color: var(--leaf-deep); animation: pop 0.4s ease; }
+  .game-option.wrong { background: var(--coral); color: white; border-color: var(--coral); animation: shake 0.4s; }
+  @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+
+  .game-input-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin: 20px 0;
+    flex-wrap: wrap;
+  }
+  .game-input {
+    padding: 14px 16px;
+    font-family: var(--mono);
+    font-size: 18px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    width: 160px;
+    text-align: center;
+  }
+  .game-input:focus {
+    outline: none;
+    border-color: var(--leaf-deep);
+  }
+
+  .game-feedback {
+    margin-top: 16px;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 14px;
+    min-height: 24px;
+  }
+  .game-feedback.ok { color: var(--leaf-deep); }
+  .game-feedback.ko { color: var(--coral); }
+
+  .game-over-final h2 {
+    color: var(--leaf-deep);
+  }
+  .game-over-final.lose h2 {
+    color: var(--coral);
+  }
+  .game-final-score {
+    font-family: var(--mono);
+    font-size: 64px;
+    color: var(--ink);
+    margin: 16px 0;
+  }
+  .game-rank {
+    font-family: var(--mono);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--amber-deep);
+    margin-bottom: 24px;
+  }
+
+  /* ===== FOOTER ===== */
+  .estic-footer {
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    padding: 24px 16px;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-top: 4px solid var(--leaf);
+  }
+  .estic-footer span { color: var(--leaf); }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 800px) {
+    .cours-wrap { grid-template-columns: 1fr; }
+    .cours-side {
+      position: static;
+      height: auto;
+      border-right: none;
+      border-bottom: 2px solid var(--ink);
+      padding: 16px 0;
+    }
+    .cours-side ul { display: flex; overflow-x: auto; padding: 0 16px; gap: 8px; }
+    .cours-side li {
+      flex-shrink: 0;
+      border-left: none;
+      border-bottom: 3px solid transparent;
+      padding: 8px 12px;
+    }
+    .cours-side li.active {
+      border-left: none;
+      border-bottom-color: var(--leaf);
+    }
+    .cours-side h4 { display: none; }
+    .slide { padding: 32px 24px; min-height: auto; }
+    .slide h2 { font-size: 28px; }
+    .game-options { grid-template-columns: 1fr; }
+    .hub { padding: 32px 16px; }
+  }
+
+  /* ===== UTIL ===== */
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    margin: 0 4px;
+    font-family: var(--mono);
+  }
+  .frac .num, .frac .den { padding: 0 6px; }
+  .frac .num { border-bottom: 2px solid currentColor; }
+
+  .tag-pill {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 10px;
+    background: var(--ink);
+    color: var(--paper);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    vertical-align: middle;
+  }
+  .tag-pill.leaf { background: var(--leaf-deep); }
+  .tag-pill.amber { background: var(--amber-deep); }
+  .tag-pill.ocean { background: var(--ocean-deep); }
+  .tag-pill.coral { background: var(--coral); }
+
+  .nav-arrows {
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    padding: 24px 80px 40px;
+    max-width: 1100px;
+  }
+  .nav-arrows button {
+    background: white;
+    border: 2px solid var(--ink);
+    padding: 12px 20px;
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .nav-arrows button:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .nav-arrows button:disabled { opacity: 0.3; cursor: not-allowed; }
+  @media (max-width: 800px) { .nav-arrows { padding: 16px 24px 32px; } }
+</style>
+</head>
+<body>
+
+<!-- ===================== TOPBAR ===================== -->
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-logo">E</div>
+    <div class="brand-text">
+      <div class="brand-title">MATHS &middot; 3<sup>e</sup></div>
+      <div class="brand-sub">Coll&egrave;ge ESTIC &middot; M. Agostini</div>
+    </div>
+  </div>
+  <button class="home-btn" onclick="goHome()">&#9632; Accueil</button>
+</header>
+
+<!-- ===================== HUB ===================== -->
+<section id="section-home" class="section active">
+  <div class="hub">
+    <div class="hub-hero">
+      <span class="hub-tag">Cycle 4 &middot; Niveau 3<sup>e</sup></span>
+      <h1 class="hub-title">Trigonom&eacute;trie<br>&amp; <em>fonctions lin&eacute;aires</em></h1>
+      <p class="hub-subtitle">Six modules pour comprendre, s&rsquo;entra&icirc;ner et jouer avec les math&eacute;matiques.</p>
+    </div>
+
+    <div class="hub-grid">
+      <button class="hub-card cours-trigo" onclick="showSection('cours-trigo')">
+        <div class="hub-card-num">01 &middot; COURS</div>
+        <div class="hub-card-icon">&#9651;</div>
+        <h3>Trigonom&eacute;trie</h3>
+        <p>Cosinus, sinus, tangente. Comprendre le triangle rectangle et r&eacute;soudre toute situation.</p>
+        <div class="hub-card-cta">Ouvrir le cours</div>
+      </button>
+
+      <button class="hub-card cours-fonc" onclick="showSection('cours-fonc')">
+        <div class="hub-card-num">02 &middot; COURS</div>
+        <div class="hub-card-icon">&#8599;</div>
+        <h3>Fonctions lin&eacute;aires</h3>
+        <p>Coefficient directeur, repr&eacute;sentation graphique, lien avec la proportionnalit&eacute;.</p>
+        <div class="hub-card-cta">Ouvrir le cours</div>
+      </button>
+
+      <button class="hub-card exo-trigo" onclick="showSection('exo-trigo')">
+        <div class="hub-card-num">03 &middot; EXERCICES</div>
+        <div class="hub-card-icon">&#9998;</div>
+        <h3>S&rsquo;entra&icirc;ner en trigo</h3>
+        <p>Six exercices interactifs avec correction imm&eacute;diate et indices.</p>
+        <div class="hub-card-cta">Lancer les exos</div>
+      </button>
+
+      <button class="hub-card exo-fonc" onclick="showSection('exo-fonc')">
+        <div class="hub-card-num">04 &middot; EXERCICES</div>
+        <div class="hub-card-icon">&#8635;</div>
+        <h3>S&rsquo;entra&icirc;ner sur les fonctions</h3>
+        <p>Lecture graphique, calculs d&rsquo;images et d&rsquo;ant&eacute;c&eacute;dents, probl&egrave;mes concrets.</p>
+        <div class="hub-card-cta">Lancer les exos</div>
+      </button>
+
+      <button class="hub-card jeu-trigo" onclick="showSection('jeu-trigo')">
+        <div class="hub-card-num">05 &middot; JEU</div>
+        <div class="hub-card-icon">&#9876;</div>
+        <h3>Trigo Quest</h3>
+        <p>D&eacute;fi chronom&eacute;tr&eacute; : 3 vies, scores, niveaux progressifs. Bats ton record !</p>
+        <div class="hub-card-cta">Jouer maintenant</div>
+      </button>
+
+      <button class="hub-card jeu-fonc" onclick="showSection('jeu-fonc')">
+        <div class="hub-card-num">06 &middot; JEU</div>
+        <div class="hub-card-icon">&#9737;</div>
+        <h3>Pente Master</h3>
+        <p>Reconnais l&rsquo;&eacute;quation de la droite affich&eacute;e &agrave; l&rsquo;&eacute;cran. Vitesse + pr&eacute;cision !</p>
+        <div class="hub-card-cta">Jouer maintenant</div>
+      </button>
+    </div>
+
+    <div class="hub-footer">
+      <div>&copy; Coll&egrave;ge ESTIC Don Bosco &middot; M. Agostini &middot; 2026</div>
+      <div>Saint-Dizier &middot; Cycle 4</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COURS TRIGO ===================== -->
+<section id="section-cours-trigo" class="section">
+  <div class="cours-wrap">
+    <aside class="cours-side">
+      <h4>Plan du cours</h4>
+      <ul id="nav-trigo">
+        <li class="active" data-target="trigo-1"><span class="num">01</span>Le triangle rectangle</li>
+        <li data-target="trigo-2"><span class="num">02</span>Le cosinus</li>
+        <li data-target="trigo-3"><span class="num">03</span>Le sinus</li>
+        <li data-target="trigo-4"><span class="num">04</span>La tangente</li>
+        <li data-target="trigo-5"><span class="num">05</span>SOH-CAH-TOA</li>
+        <li data-target="trigo-6"><span class="num">06</span>Calculer un c&ocirc;t&eacute;</li>
+        <li data-target="trigo-7"><span class="num">07</span>Calculer un angle</li>
+        <li data-target="trigo-8"><span class="num">08</span>R&eacute;capitulatif</li>
+      </ul>
+    </aside>
+
+    <main class="cours-main">
+      <article class="slide" id="trigo-1">
+        <div class="slide-num">01 / 08</div>
+        <h2>Le triangle <em>rectangle</em></h2>
+        <p>La trigonom&eacute;trie &eacute;tudie les liens entre les <strong>angles</strong> et les <strong>longueurs</strong> dans un triangle rectangle. Avant de calculer, il faut nommer correctement les trois c&ocirc;t&eacute;s.</p>
+
+        <canvas id="cv-triangle-base" class="demo-canvas" width="700" height="380"></canvas>
+        <div class="demo-legend" id="lg-triangle-base">&Eacute;tape 1 &middot; Le triangle rectangle a un angle droit (90&deg;).</div>
+        <div class="demo-controls">
+          <button class="demo-btn active" onclick="phaseTriangleBase(1)">1. Angle droit</button>
+          <button class="demo-btn" onclick="phaseTriangleBase(2)">2. Hypot&eacute;nuse</button>
+          <button class="demo-btn" onclick="phaseTriangleBase(3)">3. C&ocirc;t&eacute; oppos&eacute;</button>
+          <button class="demo-btn" onclick="phaseTriangleBase(4)">4. C&ocirc;t&eacute; adjacent</button>
+        </div>
+
+        <table class="table-method">
+          <tr><th>Vocabulaire</th><th>D&eacute;finition</th></tr>
+          <tr><td><strong>Hypot&eacute;nuse</strong></td><td>C&ocirc;t&eacute; <strong>oppos&eacute; &agrave; l&rsquo;angle droit</strong>. C&rsquo;est toujours le plus long.</td></tr>
+          <tr><td><strong>C&ocirc;t&eacute; oppos&eacute;</strong> (&agrave; un angle)</td><td>C&ocirc;t&eacute; <strong>en face</strong> de l&rsquo;angle qu&rsquo;on regarde.</td></tr>
+          <tr><td><strong>C&ocirc;t&eacute; adjacent</strong> (&agrave; un angle)</td><td>C&ocirc;t&eacute; <strong>qui touche</strong> l&rsquo;angle (et qui n&rsquo;est pas l&rsquo;hypot&eacute;nuse).</td></tr>
+        </table>
+
+        <div class="keynote">L&rsquo;adjacent et l&rsquo;oppos&eacute; <strong>changent</strong> selon l&rsquo;angle qu&rsquo;on regarde. L&rsquo;hypot&eacute;nuse, elle, ne bouge jamais.</div>
+      </article>
+
+      <article class="slide" id="trigo-2">
+        <div class="slide-num">02 / 08</div>
+        <h2>Le <em>cosinus</em></h2>
+        <p>Pour un angle aigu donn&eacute; dans un triangle rectangle, le <strong>cosinus</strong> est le rapport entre le c&ocirc;t&eacute; adjacent et l&rsquo;hypot&eacute;nuse.</p>
+
+        <div class="formula-box">
+          <div class="label">Formule &middot; Cosinus</div>
+          <div class="formula">cos(angle) = adjacent &divide; hypot&eacute;nuse</div>
+        </div>
+
+        <canvas id="cv-cos" class="demo-canvas" width="700" height="380"></canvas>
+        <div class="demo-legend" id="lg-cos">&Eacute;tape 1 &middot; On choisit un angle aigu (ici en B).</div>
+        <div class="demo-controls">
+          <button class="demo-btn active" onclick="phaseCos(1)">1. L&rsquo;angle</button>
+          <button class="demo-btn" onclick="phaseCos(2)">2. Adjacent</button>
+          <button class="demo-btn" onclick="phaseCos(3)">3. Hypot&eacute;nuse</button>
+          <button class="demo-btn" onclick="phaseCos(4)">4. Le rapport</button>
+        </div>
+
+        <h3>Exemple chiffr&eacute;</h3>
+        <p>Dans un triangle rectangle, l&rsquo;hypot&eacute;nuse mesure <strong>10 cm</strong> et le c&ocirc;t&eacute; adjacent &agrave; l&rsquo;angle de 30&deg; mesure <strong>8,66 cm</strong>.</p>
+        <div class="formula-box amber">
+          <div class="formula">cos(30&deg;) = 8,66 &divide; 10 = 0,866</div>
+        </div>
+
+        <div class="keynote">Le cosinus est toujours un nombre <strong>entre 0 et 1</strong> pour un angle aigu, parce que l&rsquo;hypot&eacute;nuse est le plus long c&ocirc;t&eacute;.</div>
+      </article>
+
+      <article class="slide" id="trigo-3">
+        <div class="slide-num">03 / 08</div>
+        <h2>Le <em>sinus</em></h2>
+        <p>Le <strong>sinus</strong> d&rsquo;un angle aigu est le rapport entre le c&ocirc;t&eacute; oppos&eacute; et l&rsquo;hypot&eacute;nuse.</p>
+
+        <div class="formula-box ocean">
+          <div class="label">Formule &middot; Sinus</div>
+          <div class="formula">sin(angle) = oppos&eacute; &divide; hypot&eacute;nuse</div>
+        </div>
+
+        <canvas id="cv-sin" class="demo-canvas" width="700" height="380"></canvas>
+        <div class="demo-legend" id="lg-sin">&Eacute;tape 1 &middot; On choisit un angle aigu.</div>
+        <div class="demo-controls">
+          <button class="demo-btn active" onclick="phaseSin(1)">1. L&rsquo;angle</button>
+          <button class="demo-btn" onclick="phaseSin(2)">2. Oppos&eacute;</button>
+          <button class="demo-btn" onclick="phaseSin(3)">3. Hypot&eacute;nuse</button>
+          <button class="demo-btn" onclick="phaseSin(4)">4. Le rapport</button>
+        </div>
+
+        <h3>Astuce m&eacute;morisation</h3>
+        <p>Le mot <strong>S</strong>inus contient un &laquo; S &raquo;... comme <strong>O</strong>pposé sur Hypoth&eacute;nuse &mdash;&nbsp;<em>Sin = Opposé / Hyp</em>.</p>
+      </article>
+
+      <article class="slide" id="trigo-4">
+        <div class="slide-num">04 / 08</div>
+        <h2>La <em>tangente</em></h2>
+        <p>La <strong>tangente</strong> d&rsquo;un angle aigu est le rapport entre le c&ocirc;t&eacute; oppos&eacute; et le c&ocirc;t&eacute; adjacent.</p>
+
+        <div class="formula-box coral">
+          <div class="label">Formule &middot; Tangente</div>
+          <div class="formula">tan(angle) = oppos&eacute; &divide; adjacent</div>
+        </div>
+
+        <canvas id="cv-tan" class="demo-canvas" width="700" height="380"></canvas>
+        <div class="demo-legend" id="lg-tan">&Eacute;tape 1 &middot; On choisit un angle aigu.</div>
+        <div class="demo-controls">
+          <button class="demo-btn active" onclick="phaseTan(1)">1. L&rsquo;angle</button>
+          <button class="demo-btn" onclick="phaseTan(2)">2. Oppos&eacute;</button>
+          <button class="demo-btn" onclick="phaseTan(3)">3. Adjacent</button>
+          <button class="demo-btn" onclick="phaseTan(4)">4. Le rapport</button>
+        </div>
+
+        <div class="keynote">Contrairement au sinus et au cosinus, la tangente <strong>peut d&eacute;passer 1</strong> &mdash; elle n&rsquo;a pas de valeur maximale.</div>
+      </article>
+
+      <article class="slide" id="trigo-5">
+        <div class="slide-num">05 / 08</div>
+        <h2>SOH &middot; CAH &middot; <em>TOA</em></h2>
+        <p>Pour ne plus jamais oublier les trois formules, retiens cette phrase magique : <strong>SOH-CAH-TOA</strong>.</p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 24px 0;">
+          <div class="formula-box ocean" style="text-align:center;">
+            <div class="label">SOH</div>
+            <div style="font-size:32px;font-family:var(--mono);font-weight:bold;color:var(--ocean-deep);margin:8px 0;">Sin</div>
+            <div class="formula" style="font-size:14px;">Oppos&eacute; / Hypot&eacute;nuse</div>
+          </div>
+          <div class="formula-box" style="text-align:center;border-left-color:var(--leaf);">
+            <div class="label">CAH</div>
+            <div style="font-size:32px;font-family:var(--mono);font-weight:bold;color:var(--leaf-deep);margin:8px 0;">Cos</div>
+            <div class="formula" style="font-size:14px;">Adjacent / Hypot&eacute;nuse</div>
+          </div>
+          <div class="formula-box coral" style="text-align:center;">
+            <div class="label">TOA</div>
+            <div style="font-size:32px;font-family:var(--mono);font-weight:bold;color:var(--coral);margin:8px 0;">Tan</div>
+            <div class="formula" style="font-size:14px;">Oppos&eacute; / Adjacent</div>
+          </div>
+        </div>
+
+        <h3>M&eacute;thode &middot; Quelle formule utiliser&nbsp;?</h3>
+        <table class="table-method">
+          <tr><th>Tu connais...</th><th>Tu cherches...</th><th>Formule</th></tr>
+          <tr><td>Adjacent + Hypot&eacute;nuse</td><td>l&rsquo;angle</td><td><strong>Cosinus</strong> (CAH)</td></tr>
+          <tr><td>Oppos&eacute; + Hypot&eacute;nuse</td><td>l&rsquo;angle</td><td><strong>Sinus</strong> (SOH)</td></tr>
+          <tr><td>Oppos&eacute; + Adjacent</td><td>l&rsquo;angle</td><td><strong>Tangente</strong> (TOA)</td></tr>
+        </table>
+      </article>
+
+      <article class="slide" id="trigo-6">
+        <div class="slide-num">06 / 08</div>
+        <h2>Calculer un <em>c&ocirc;t&eacute;</em></h2>
+        <p>Quand on conna&icirc;t un angle et un c&ocirc;t&eacute;, on peut calculer un autre c&ocirc;t&eacute; gr&acirc;ce &agrave; cos, sin ou tan.</p>
+
+        <h3>Exemple guid&eacute;</h3>
+        <p>Dans un triangle ABC rectangle en C, l&rsquo;angle <strong>B&#770; = 35&deg;</strong> et l&rsquo;hypot&eacute;nuse <strong>AB = 12 cm</strong>. Calculer la longueur <strong>BC</strong>.</p>
+
+        <table class="table-method">
+          <tr><th>&Eacute;tape</th><th>Action</th></tr>
+          <tr><td>1</td><td>Identifier les c&ocirc;t&eacute;s : BC est <strong>adjacent</strong> &agrave; l&rsquo;angle B&#770; ; AB est l&rsquo;hypot&eacute;nuse.</td></tr>
+          <tr><td>2</td><td>Choisir la formule : adjacent + hypot&eacute;nuse &rarr; <strong>cosinus</strong> (CAH).</td></tr>
+          <tr><td>3</td><td>&Eacute;crire l&rsquo;&eacute;galit&eacute; : <span class="formula">cos(35&deg;) = BC / 12</span></td></tr>
+          <tr><td>4</td><td>Isoler BC : <span class="formula">BC = 12 &times; cos(35&deg;)</span></td></tr>
+          <tr><td>5</td><td>Calculer &agrave; la calculatrice : <span class="formula">BC &asymp; 9,83 cm</span></td></tr>
+        </table>
+
+        <div class="keynote">V&eacute;rifie toujours que ta calculatrice est en mode <strong>DEG</strong> (degr&eacute;s), pas en RAD.</div>
+      </article>
+
+      <article class="slide" id="trigo-7">
+        <div class="slide-num">07 / 08</div>
+        <h2>Calculer un <em>angle</em></h2>
+        <p>Quand on conna&icirc;t deux c&ocirc;t&eacute;s, on peut retrouver l&rsquo;angle gr&acirc;ce aux fonctions inverses : <strong>cos<sup>-1</sup></strong>, <strong>sin<sup>-1</sup></strong>, <strong>tan<sup>-1</sup></strong>.</p>
+
+        <h3>Exemple guid&eacute;</h3>
+        <p>Dans un triangle rectangle, le c&ocirc;t&eacute; oppos&eacute; &agrave; un angle &alpha; mesure <strong>5 cm</strong> et le c&ocirc;t&eacute; adjacent mesure <strong>8 cm</strong>. Trouver &alpha;.</p>
+
+        <table class="table-method">
+          <tr><th>&Eacute;tape</th><th>Action</th></tr>
+          <tr><td>1</td><td>Donn&eacute;es : oppos&eacute; (5) + adjacent (8) &rarr; <strong>tangente</strong> (TOA).</td></tr>
+          <tr><td>2</td><td>&Eacute;crire : <span class="formula">tan(&alpha;) = 5 / 8 = 0,625</span></td></tr>
+          <tr><td>3</td><td>Utiliser tan<sup>-1</sup> : <span class="formula">&alpha; = tan<sup>-1</sup>(0,625)</span></td></tr>
+          <tr><td>4</td><td>Calculer : <span class="formula">&alpha; &asymp; 32&deg;</span></td></tr>
+        </table>
+
+        <div class="keynote">Sur la calculatrice, cherche les touches <strong>SHIFT + cos</strong>, <strong>SHIFT + sin</strong> ou <strong>SHIFT + tan</strong> (parfois not&eacute;es <strong>arccos</strong>, <strong>arcsin</strong>, <strong>arctan</strong>).</div>
+      </article>
+
+      <article class="slide" id="trigo-8">
+        <div class="slide-num">08 / 08</div>
+        <h2><em>R&eacute;capitulatif</em> &middot; trigonom&eacute;trie</h2>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 24px 0;">
+          <div class="formula-box">
+            <div class="label">Cosinus</div>
+            <div class="formula">cos = <span class="frac"><span class="num">adjacent</span><span class="den">hypot&eacute;nuse</span></span></div>
+          </div>
+          <div class="formula-box ocean">
+            <div class="label">Sinus</div>
+            <div class="formula">sin = <span class="frac"><span class="num">oppos&eacute;</span><span class="den">hypot&eacute;nuse</span></span></div>
+          </div>
+          <div class="formula-box coral">
+            <div class="label">Tangente</div>
+            <div class="formula">tan = <span class="frac"><span class="num">oppos&eacute;</span><span class="den">adjacent</span></span></div>
+          </div>
+        </div>
+
+        <h3>R&eacute;flexes &agrave; avoir</h3>
+        <p>&#10004; <strong>Identifier</strong> les c&ocirc;t&eacute;s (adjacent / oppos&eacute; / hypot&eacute;nuse) <strong>par rapport &agrave; l&rsquo;angle</strong>.</p>
+        <p>&#10004; <strong>Choisir la bonne formule</strong> (SOH-CAH-TOA) selon ce qu&rsquo;on a et ce qu&rsquo;on cherche.</p>
+        <p>&#10004; <strong>V&eacute;rifier le mode</strong> de la calculatrice : DEG.</p>
+        <p>&#10004; Pour trouver un angle : utiliser <strong>cos<sup>-1</sup></strong>, <strong>sin<sup>-1</sup></strong> ou <strong>tan<sup>-1</sup></strong>.</p>
+
+        <div class="keynote">Pr&ecirc;t pour les exercices&nbsp;? Retourne &agrave; l&rsquo;accueil et lance la s&eacute;rie d&rsquo;entra&icirc;nement&nbsp;!</div>
+      </article>
+
+      <div class="nav-arrows">
+        <button id="trigo-prev" onclick="navSlide('trigo', -1)">&larr; Pr&eacute;c&eacute;dent</button>
+        <button id="trigo-next" onclick="navSlide('trigo', +1)">Suivant &rarr;</button>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ===================== COURS FONCTIONS ===================== -->
+<section id="section-cours-fonc" class="section">
+  <div class="cours-wrap">
+    <aside class="cours-side">
+      <h4>Plan du cours</h4>
+      <ul id="nav-fonc">
+        <li class="active" data-target="fonc-1"><span class="num">01</span>D&eacute;finition</li>
+        <li data-target="fonc-2"><span class="num">02</span>Repr&eacute;sentation graphique</li>
+        <li data-target="fonc-3"><span class="num">03</span>Coefficient directeur</li>
+        <li data-target="fonc-4"><span class="num">04</span>Calculer une image</li>
+        <li data-target="fonc-5"><span class="num">05</span>Calculer un ant&eacute;c&eacute;dent</li>
+        <li data-target="fonc-6"><span class="num">06</span>Lien proportionnalit&eacute;</li>
+        <li data-target="fonc-7"><span class="num">07</span>Lin&eacute;aire vs affine</li>
+        <li data-target="fonc-8"><span class="num">08</span>R&eacute;capitulatif</li>
+      </ul>
+    </aside>
+
+    <main class="cours-main">
+      <article class="slide" id="fonc-1">
+        <div class="slide-num">01 / 08</div>
+        <h2><em>D&eacute;finition</em></h2>
+        <p>Une <strong>fonction lin&eacute;aire</strong> est une fonction qui &agrave; tout nombre <em>x</em> associe le nombre <em>a&times;x</em>, o&ugrave; <em>a</em> est un nombre fixe appel&eacute; le <strong>coefficient</strong>.</p>
+
+        <div class="formula-box">
+          <div class="label">Notation</div>
+          <div class="formula">f : x &mapsto; a &times; x</div>
+          <div class="formula" style="margin-top:6px;">ou bien&nbsp;: f(x) = ax</div>
+        </div>
+
+        <h3>Exemples</h3>
+        <table class="table-method">
+          <tr><th>Fonction</th><th>Coefficient</th><th>Calcul de f(5)</th></tr>
+          <tr><td><span class="formula">f(x) = 3x</span></td><td>a = 3</td><td>f(5) = 3 &times; 5 = <strong>15</strong></td></tr>
+          <tr><td><span class="formula">g(x) = -2x</span></td><td>a = -2</td><td>g(5) = -2 &times; 5 = <strong>-10</strong></td></tr>
+          <tr><td><span class="formula">h(x) = 0,5x</span></td><td>a = 0,5</td><td>h(5) = 0,5 &times; 5 = <strong>2,5</strong></td></tr>
+        </table>
+
+        <div class="keynote">Une fonction lin&eacute;aire <strong>multiplie</strong> toujours x par un nombre fixe. Pas d&rsquo;addition ni de soustraction&nbsp;!</div>
+      </article>
+
+      <article class="slide" id="fonc-2">
+        <div class="slide-num">02 / 08</div>
+        <h2><em>Repr&eacute;sentation graphique</em></h2>
+        <p>La repr&eacute;sentation graphique d&rsquo;une fonction lin&eacute;aire f(x) = ax est <strong>une droite qui passe par l&rsquo;origine</strong> du rep&egrave;re.</p>
+
+        <canvas id="cv-droite" class="demo-canvas" width="700" height="400"></canvas>
+        <div class="demo-legend" id="lg-droite">&Eacute;tape 1 &middot; On part de l&rsquo;origine O.</div>
+        <div class="demo-controls">
+          <button class="demo-btn active" onclick="phaseDroite(1)">1. Origine</button>
+          <button class="demo-btn" onclick="phaseDroite(2)">2. Un point</button>
+          <button class="demo-btn" onclick="phaseDroite(3)">3. La droite</button>
+          <button class="demo-btn" onclick="phaseDroite(4)">4. Lecture</button>
+        </div>
+
+        <h3>Comment tracer&nbsp;?</h3>
+        <p>Il suffit de calculer <strong>UN seul point</strong> (autre que O) et de tracer la droite qui passe par O et ce point.</p>
+
+        <div class="formula-box ocean">
+          <div class="label">Exemple &middot; tracer f(x) = 2x</div>
+          <div class="formula">Pour x = 1 : f(1) = 2 &times; 1 = 2</div>
+          <div class="formula">Donc le point (1 ; 2) est sur la droite.</div>
+        </div>
+      </article>
+
+      <article class="slide" id="fonc-3">
+        <div class="slide-num">03 / 08</div>
+        <h2>Le <em>coefficient directeur</em></h2>
+        <p>Le coefficient <strong>a</strong> contr&ocirc;le la <strong>pente</strong> de la droite : plus <em>|a|</em> est grand, plus la droite est inclin&eacute;e.</p>
+
+        <canvas id="cv-pentes" class="demo-canvas" width="700" height="400"></canvas>
+        <div class="demo-legend" id="lg-pentes">&Eacute;tape 1 &middot; a = 1 &middot; pente moyenne, droite &agrave; 45&deg;.</div>
+        <div class="demo-controls">
+          <button class="demo-btn active" onclick="phasePentes(1)">a = 1</button>
+          <button class="demo-btn" onclick="phasePentes(2)">a = 2</button>
+          <button class="demo-btn" onclick="phasePentes(3)">a = 0,5</button>
+          <button class="demo-btn" onclick="phasePentes(4)">a = -1</button>
+        </div>
+
+        <h3>R&egrave;gles &agrave; retenir</h3>
+        <p>&#10004; Si <strong>a &gt; 0</strong> : la droite <strong>monte</strong> (de gauche &agrave; droite).</p>
+        <p>&#10004; Si <strong>a &lt; 0</strong> : la droite <strong>descend</strong>.</p>
+        <p>&#10004; Si <strong>a = 0</strong> : la fonction est constante &eacute;gale &agrave; 0 (la droite est l&rsquo;axe des abscisses).</p>
+
+        <div class="keynote">Sur la droite, quand x augmente de 1, f(x) augmente de <strong>a</strong>. C&rsquo;est la signification concr&egrave;te du coefficient&nbsp;!</div>
+      </article>
+
+      <article class="slide" id="fonc-4">
+        <div class="slide-num">04 / 08</div>
+        <h2>Calculer une <em>image</em></h2>
+        <p>L&rsquo;<strong>image</strong> d&rsquo;un nombre x par f, c&rsquo;est <strong>f(x)</strong>. On la calcule en rempla&ccedil;ant x par sa valeur dans la formule.</p>
+
+        <h3>Exemple guid&eacute;</h3>
+        <p>Soit la fonction <span class="formula">f(x) = -3x</span>. Calculer l&rsquo;image de 4.</p>
+
+        <table class="table-method">
+          <tr><th>&Eacute;tape</th><th>Calcul</th></tr>
+          <tr><td>1. &Eacute;crire</td><td><span class="formula">f(4) = -3 &times; 4</span></td></tr>
+          <tr><td>2. Calculer</td><td><span class="formula">f(4) = -12</span></td></tr>
+          <tr><td>3. Conclure</td><td>L&rsquo;image de 4 par f est <strong>-12</strong>.</td></tr>
+        </table>
+
+        <h3>Vocabulaire</h3>
+        <p>On dit&nbsp;: &laquo; l&rsquo;image de 4 par f est -12 &raquo; ou &laquo; f(4) = -12 &raquo;.</p>
+        <p>Sur le graphique, &ccedil;a correspond au point de coordonn&eacute;es <strong>(4 ; -12)</strong>.</p>
+      </article>
+
+      <article class="slide" id="fonc-5">
+        <div class="slide-num">05 / 08</div>
+        <h2>Calculer un <em>ant&eacute;c&eacute;dent</em></h2>
+        <p>Un <strong>ant&eacute;c&eacute;dent</strong> de y par f, c&rsquo;est un nombre x tel que <strong>f(x) = y</strong>. On le trouve en r&eacute;solvant une &eacute;quation.</p>
+
+        <h3>Exemple guid&eacute;</h3>
+        <p>Soit la fonction <span class="formula">f(x) = 4x</span>. Trouver l&rsquo;ant&eacute;c&eacute;dent de 28.</p>
+
+        <table class="table-method">
+          <tr><th>&Eacute;tape</th><th>Calcul</th></tr>
+          <tr><td>1. Poser l&rsquo;&eacute;quation</td><td><span class="formula">f(x) = 28</span> donc <span class="formula">4x = 28</span></td></tr>
+          <tr><td>2. R&eacute;soudre</td><td><span class="formula">x = 28 &divide; 4 = 7</span></td></tr>
+          <tr><td>3. Conclure</td><td>L&rsquo;ant&eacute;c&eacute;dent de 28 par f est <strong>7</strong>.</td></tr>
+        </table>
+
+        <div class="keynote">Image &harr; Ant&eacute;c&eacute;dent : on inverse les r&ocirc;les. Pour passer de y vers x, on <strong>divise par a</strong> (au lieu de multiplier par a).</div>
+      </article>
+
+      <article class="slide" id="fonc-6">
+        <div class="slide-num">06 / 08</div>
+        <h2>Lien avec la <em>proportionnalit&eacute;</em></h2>
+        <p>Une fonction lin&eacute;aire <strong>f(x) = ax</strong> mod&eacute;lise une <strong>situation de proportionnalit&eacute;</strong>. Le coefficient <em>a</em> est le coefficient de proportionnalit&eacute;.</p>
+
+        <h3>Exemple concret</h3>
+        <p>Le prix &agrave; payer est proportionnel &agrave; la masse achet&eacute;e. 1 kg de pommes co&ucirc;te 2,50 &euro;.</p>
+
+        <div class="formula-box">
+          <div class="label">Mod&eacute;lisation</div>
+          <div class="formula">Prix(masse) = 2,50 &times; masse</div>
+          <div class="formula">f(x) = 2,5x</div>
+        </div>
+
+        <table class="table-method">
+          <tr><th>Masse (kg)</th><td>1</td><td>2</td><td>3</td><td>5</td><td>10</td></tr>
+          <tr><th>Prix (&euro;)</th><td>2,50</td><td>5,00</td><td>7,50</td><td>12,50</td><td>25,00</td></tr>
+        </table>
+
+        <p>On v&eacute;rifie : 5 / 2 = 2,5&nbsp;; 7,5 / 3 = 2,5&nbsp;; etc. Le coefficient de proportionnalit&eacute; est bien <strong>2,5</strong>.</p>
+
+        <div class="keynote">Proportionnalit&eacute; &harr; fonction lin&eacute;aire : c&rsquo;est <strong>la m&ecirc;me chose</strong> &eacute;crite de deux fa&ccedil;ons diff&eacute;rentes.</div>
+      </article>
+
+      <article class="slide" id="fonc-7">
+        <div class="slide-num">07 / 08</div>
+        <h2>Lin&eacute;aire <em>vs</em> affine</h2>
+        <p>Attention &agrave; ne pas confondre les deux types de fonctions vues en 3<sup>e</sup>.</p>
+
+        <table class="table-method">
+          <tr><th></th><th>Fonction LIN&Eacute;AIRE</th><th>Fonction AFFINE</th></tr>
+          <tr>
+            <th>Forme</th>
+            <td><span class="formula">f(x) = ax</span></td>
+            <td><span class="formula">f(x) = ax + b</span></td>
+          </tr>
+          <tr>
+            <th>Graphique</th>
+            <td>Droite passant par <strong>l&rsquo;origine</strong></td>
+            <td>Droite passant par <strong>(0 ; b)</strong></td>
+          </tr>
+          <tr>
+            <th>Proportionnalit&eacute;</th>
+            <td><strong>Oui</strong>, c&rsquo;en est une</td>
+            <td><strong>Non</strong> (sauf si b = 0)</td>
+          </tr>
+          <tr>
+            <th>Exemple</th>
+            <td>f(x) = 3x</td>
+            <td>f(x) = 3x + 5</td>
+          </tr>
+        </table>
+
+        <div class="keynote">Une fonction lin&eacute;aire est <strong>un cas particulier</strong> de fonction affine, celui o&ugrave; b = 0.</div>
+      </article>
+
+      <article class="slide" id="fonc-8">
+        <div class="slide-num">08 / 08</div>
+        <h2><em>R&eacute;capitulatif</em> &middot; fonctions lin&eacute;aires</h2>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 24px 0;">
+          <div class="formula-box">
+            <div class="label">D&eacute;finition</div>
+            <div class="formula">f(x) = ax</div>
+          </div>
+          <div class="formula-box ocean">
+            <div class="label">Image</div>
+            <div class="formula">f(x) = a &times; x</div>
+          </div>
+          <div class="formula-box amber">
+            <div class="label">Ant&eacute;c&eacute;dent de y</div>
+            <div class="formula">x = y &divide; a</div>
+          </div>
+        </div>
+
+        <h3>R&eacute;flexes &agrave; avoir</h3>
+        <p>&#10004; Le graphique est <strong>toujours une droite</strong> qui passe par l&rsquo;<strong>origine</strong>.</p>
+        <p>&#10004; Pour tracer : il suffit d&rsquo;<strong>un point</strong> (autre que O).</p>
+        <p>&#10004; Le coefficient <strong>a</strong> = pente = coefficient de proportionnalit&eacute;.</p>
+        <p>&#10004; Calculer une image : <strong>multiplier</strong> par a. &middot; Calculer un ant&eacute;c&eacute;dent : <strong>diviser</strong> par a.</p>
+
+        <div class="keynote">Pr&ecirc;t pour les exercices&nbsp;? Retourne &agrave; l&rsquo;accueil et lance la s&eacute;rie d&rsquo;entra&icirc;nement&nbsp;!</div>
+      </article>
+
+      <div class="nav-arrows">
+        <button id="fonc-prev" onclick="navSlide('fonc', -1)">&larr; Pr&eacute;c&eacute;dent</button>
+        <button id="fonc-next" onclick="navSlide('fonc', +1)">Suivant &rarr;</button>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ===================== EXERCICES TRIGO ===================== -->
+<section id="section-exo-trigo" class="section">
+  <div class="exo-wrap">
+    <div class="exo-header">
+      <span class="tag">S&eacute;rie d&rsquo;entra&icirc;nement</span>
+      <h1>Exercices &middot; Trigonom&eacute;trie</h1>
+      <p style="color:var(--ink-soft);">6 questions &middot; valide pour voir la correction.</p>
+    </div>
+
+    <div class="exo-progress" id="prog-trigo"></div>
+
+    <div id="exo-trigo-list"></div>
+
+    <div id="exo-trigo-final" style="display:none;" class="exo-final">
+      <h2>S&eacute;rie termin&eacute;e&nbsp;!</h2>
+      <p>Bravo, voici ton score :</p>
+      <div class="score-big" id="trigo-final-score">0 / 6</div>
+      <p id="trigo-final-msg" style="color:var(--paper); margin-top:8px;"></p>
+      <button class="restart" onclick="initExoTrigo()">&#8635; Recommencer</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXERCICES FONCTIONS ===================== -->
+<section id="section-exo-fonc" class="section">
+  <div class="exo-wrap">
+    <div class="exo-header">
+      <span class="tag">S&eacute;rie d&rsquo;entra&icirc;nement</span>
+      <h1>Exercices &middot; Fonctions lin&eacute;aires</h1>
+      <p style="color:var(--ink-soft);">6 questions &middot; valide pour voir la correction.</p>
+    </div>
+
+    <div class="exo-progress" id="prog-fonc"></div>
+
+    <div id="exo-fonc-list"></div>
+
+    <div id="exo-fonc-final" style="display:none;" class="exo-final">
+      <h2>S&eacute;rie termin&eacute;e&nbsp;!</h2>
+      <p>Bravo, voici ton score :</p>
+      <div class="score-big" id="fonc-final-score">0 / 6</div>
+      <p id="fonc-final-msg" style="color:var(--paper); margin-top:8px;"></p>
+      <button class="restart" onclick="initExoFonc()">&#8635; Recommencer</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== JEU TRIGO QUEST ===================== -->
+<section id="section-jeu-trigo" class="section">
+  <div class="game-wrap">
+    <div class="game-header">
+      <h1>Trigo <em>Quest</em></h1>
+      <p>10 d&eacute;fis chronom&eacute;tr&eacute;s. 3 vies. Vise le score parfait&nbsp;!</p>
+    </div>
+
+    <div class="game-hud" id="hud-trigo" style="display:none;">
+      <div class="game-stat"><div class="label">Niveau</div><div class="value" id="tq-level">1/10</div></div>
+      <div class="game-stat"><div class="label">Score</div><div class="value" id="tq-score">0</div></div>
+      <div class="game-stat"><div class="label">Vies</div><div class="value hearts" id="tq-lives">&hearts;&hearts;&hearts;</div></div>
+      <div class="game-stat"><div class="label">Temps</div><div class="value" id="tq-time">20s</div></div>
+    </div>
+
+    <div class="game-board" id="board-trigo">
+      <div class="game-start">
+        <h2>Pr&ecirc;t pour le d&eacute;fi&nbsp;?</h2>
+        <p>Tu auras 20 secondes par question pour calculer un c&ocirc;t&eacute; ou un angle dans un triangle rectangle. Une mauvaise r&eacute;ponse = une vie perdue.</p>
+        <button class="game-btn coral" onclick="startTrigoQuest()">&#9658; D&eacute;marrer la Quest</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== JEU PENTE MASTER ===================== -->
+<section id="section-jeu-fonc" class="section">
+  <div class="game-wrap">
+    <div class="game-header">
+      <h1>Pente <em>Master</em></h1>
+      <p>Identifie l&rsquo;&eacute;quation de la droite affich&eacute;e. Plus c&rsquo;est rapide, plus tu marques&nbsp;!</p>
+    </div>
+
+    <div class="game-hud" id="hud-fonc" style="display:none;">
+      <div class="game-stat"><div class="label">Manche</div><div class="value" id="pm-round">1/10</div></div>
+      <div class="game-stat"><div class="label">Score</div><div class="value" id="pm-score">0</div></div>
+      <div class="game-stat"><div class="label">Combo</div><div class="value" id="pm-combo">x1</div></div>
+      <div class="game-stat"><div class="label">Temps</div><div class="value" id="pm-time">15s</div></div>
+    </div>
+
+    <div class="game-board" id="board-fonc">
+      <div class="game-start">
+        <h2>Reconnais la pente</h2>
+        <p>Une droite passant par l&rsquo;origine appara&icirc;t. Choisis la bonne &eacute;quation parmi 4 propositions. Plus tu encha&icirc;nes les bonnes r&eacute;ponses, plus le combo monte&nbsp;!</p>
+        <button class="game-btn" onclick="startPenteMaster()">&#9658; Lancer la partie</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="estic-footer">
+  &copy; Coll&egrave;ge ESTIC Don Bosco &middot; <span>M. Agostini</span> &middot; Saint-Dizier &middot; 2026
+</footer>
+
+<script>
+/* =====================================================
+   NAVIGATION SECTIONS
+===================================================== */
+function showSection(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('section-' + name).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+
+  // Lazy init
+  if (name === 'cours-trigo') initCoursTrigo();
+  if (name === 'cours-fonc')  initCoursFonc();
+  if (name === 'exo-trigo' && !exoTrigoInited) initExoTrigo();
+  if (name === 'exo-fonc'  && !exoFoncInited)  initExoFonc();
+  if (name === 'jeu-trigo') stopAllTimers();
+  if (name === 'jeu-fonc')  stopAllTimers();
+}
+function goHome() {
+  stopAllTimers();
+  showSection('home');
+}
+
+/* =====================================================
+   COURS &middot; SIDEBAR + SLIDES
+===================================================== */
+function initCoursTrigo() {
+  setupCoursNav('trigo', 8);
+  drawTriangleBase(1);
+  drawCos(1);
+  drawSin(1);
+  drawTan(1);
+}
+function initCoursFonc() {
+  setupCoursNav('fonc', 8);
+  drawDroite(1);
+  drawPentes(1);
+}
+const coursState = { trigo: 1, fonc: 1 };
+
+function setupCoursNav(prefix, total) {
+  const items = document.querySelectorAll(`#nav-${prefix} li`);
+  items.forEach((li) => {
+    li.onclick = () => {
+      const target = li.getAttribute('data-target');
+      const slideNum = parseInt(target.split('-')[1]);
+      goToSlide(prefix, slideNum);
+    };
+  });
+  updateNavArrows(prefix, total);
+}
+function goToSlide(prefix, num) {
+  coursState[prefix] = num;
+  const el = document.getElementById(`${prefix}-${num}`);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.querySelectorAll(`#nav-${prefix} li`).forEach((li) => {
+    li.classList.toggle('active', li.getAttribute('data-target') === `${prefix}-${num}`);
+  });
+  updateNavArrows(prefix, 8);
+}
+function navSlide(prefix, dir) {
+  const n = Math.max(1, Math.min(8, coursState[prefix] + dir));
+  goToSlide(prefix, n);
+}
+function updateNavArrows(prefix, total) {
+  const prev = document.getElementById(`${prefix}-prev`);
+  const next = document.getElementById(`${prefix}-next`);
+  if (!prev || !next) return;
+  prev.disabled = coursState[prefix] <= 1;
+  next.disabled = coursState[prefix] >= total;
+}
+
+// IntersectionObserver for active sidebar item on scroll
+function setupScrollObserver(prefix, total) {
+  const opts = { rootMargin: '-40% 0px -50% 0px' };
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        const id = e.target.id;
+        const num = parseInt(id.split('-')[1]);
+        coursState[prefix] = num;
+        document.querySelectorAll(`#nav-${prefix} li`).forEach((li) => {
+          li.classList.toggle('active', li.getAttribute('data-target') === id);
+        });
+        updateNavArrows(prefix, total);
+      }
+    });
+  }, opts);
+  for (let i = 1; i <= total; i++) {
+    const el = document.getElementById(`${prefix}-${i}`);
+    if (el) obs.observe(el);
+  }
+}
+window.addEventListener('load', () => {
+  setupScrollObserver('trigo', 8);
+  setupScrollObserver('fonc', 8);
+});
+
+document.addEventListener('keydown', (e) => {
+  const active = document.querySelector('.section.active');
+  if (!active) return;
+  const id = active.id;
+  let prefix = null;
+  if (id === 'section-cours-trigo') prefix = 'trigo';
+  if (id === 'section-cours-fonc')  prefix = 'fonc';
+  if (!prefix) return;
+  if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); navSlide(prefix, +1); }
+  if (e.key === 'ArrowUp'   || e.key === 'PageUp')   { e.preventDefault(); navSlide(prefix, -1); }
+});
+
+/* =====================================================
+   CANVAS &middot; TRIANGLE DE BASE (vocabulaire)
+===================================================== */
+function drawTriangleBase(phase) {
+  const cv = document.getElementById('cv-triangle-base'); if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#fbf8f3'; ctx.fillRect(0, 0, W, H);
+
+  // Triangle ABC: A en bas-gauche, B en bas-droite, C angle droit en haut-gauche
+  // Modifions: A=bas-gauche (angle a), B=haut-droit (angle b), C=bas-droit (angle droit)
+  const A = { x: 130, y: 280 };
+  const C = { x: 580, y: 280 };
+  const B = { x: 580, y: 80 };
+
+  // Triangle
+  ctx.strokeStyle = '#1a1d29';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(A.x, A.y); ctx.lineTo(C.x, C.y); ctx.lineTo(B.x, B.y); ctx.closePath();
+  ctx.stroke();
+
+  // Letters
+  ctx.fillStyle = '#1a1d29';
+  ctx.font = 'bold 20px Georgia, serif';
+  ctx.fillText('A', A.x - 22, A.y + 6);
+  ctx.fillText('B', C.x + 8,  C.y + 6);
+  ctx.fillText('C', B.x + 8,  B.y - 4);
+
+  // Phase 1: angle droit
+  if (phase >= 1) {
+    ctx.strokeStyle = '#ef4444';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(C.x - 22, C.y - 22, 22, 22);
+    if (phase === 1) {
+      ctx.fillStyle = '#ef4444';
+      ctx.font = 'bold 14px "Courier New", monospace';
+      ctx.fillText('90&deg;', C.x - 60, C.y - 26);
+    }
+  }
+
+  // Phase 2: hypotenuse
+  if (phase >= 2) {
+    ctx.strokeStyle = phase === 2 ? '#16a34a' : '#1a1d29';
+    ctx.lineWidth = phase === 2 ? 5 : 2.5;
+    ctx.beginPath();
+    ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y);
+    ctx.stroke();
+    if (phase === 2) {
+      ctx.fillStyle = '#16a34a';
+      ctx.font = 'bold 14px "Courier New", monospace';
+      ctx.fillText('HYPOT\u00C9NUSE', 230, 165);
+    }
+  }
+
+  // Phase 3: opposite to A (BC)
+  if (phase >= 3) {
+    // angle marker at A
+    ctx.strokeStyle = '#f59e0b';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(A.x, A.y, 30, -Math.atan2(B.y - A.y, B.x - A.x), 0);
+    ctx.stroke();
+
+    ctx.strokeStyle = phase === 3 ? '#f59e0b' : '#1a1d29';
+    ctx.lineWidth = phase === 3 ? 5 : 2.5;
+    ctx.beginPath();
+    ctx.moveTo(C.x, C.y); ctx.lineTo(B.x, B.y);
+    ctx.stroke();
+    if (phase === 3) {
+      ctx.fillStyle = '#f59e0b';
+      ctx.font = 'bold 13px "Courier New", monospace';
+      ctx.fillText('OPPOS\u00C9 \u00E0 A', 595, 180);
+      ctx.fillStyle = '#f59e0b';
+      ctx.font = 'bold 14px Georgia';
+      ctx.fillText('\u03B1', A.x + 30, A.y - 4);
+    }
+  }
+
+  // Phase 4: adjacent to A (AC)
+  if (phase >= 4) {
+    ctx.strokeStyle = '#0284c7';
+    ctx.lineWidth = phase === 4 ? 5 : 2.5;
+    ctx.beginPath();
+    ctx.moveTo(A.x, A.y); ctx.lineTo(C.x, C.y);
+    ctx.stroke();
+    if (phase === 4) {
+      ctx.fillStyle = '#0284c7';
+      ctx.font = 'bold 13px "Courier New", monospace';
+      ctx.fillText('ADJACENT \u00E0 A', 270, 305);
+    }
+  }
+}
+function phaseTriangleBase(p) {
+  drawTriangleBase(p);
+  const legends = [
+    '\u00C9tape 1 \u00B7 Le triangle rectangle a un angle droit (90\u00B0).',
+    '\u00C9tape 2 \u00B7 L\u2019HYPOT\u00C9NUSE est en face de l\u2019angle droit. C\u2019est le plus long c\u00F4t\u00E9.',
+    '\u00C9tape 3 \u00B7 L\u2019OPPOS\u00C9 \u00E0 l\u2019angle \u03B1 est en face de cet angle (ici BC).',
+    '\u00C9tape 4 \u00B7 L\u2019ADJACENT \u00E0 l\u2019angle \u03B1 le touche, mais ce n\u2019est pas l\u2019hypot\u00E9nuse.'
+  ];
+  document.getElementById('lg-triangle-base').textContent = legends[p - 1];
+  setActiveBtn('cv-triangle-base', p);
+}
+
+/* =====================================================
+   CANVAS &middot; COSINUS / SINUS / TANGENTE
+===================================================== */
+function drawTrigBase(cv, phase, ratioName) {
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#fbf8f3'; ctx.fillRect(0, 0, W, H);
+
+  const A = { x: 130, y: 280 };
+  const C = { x: 580, y: 280 };
+  const B = { x: 580, y: 80 };
+
+  // base triangle (always shown)
+  ctx.strokeStyle = '#1a1d29';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(A.x, A.y); ctx.lineTo(C.x, C.y); ctx.lineTo(B.x, B.y); ctx.closePath();
+  ctx.stroke();
+
+  // right angle
+  ctx.strokeStyle = '#1a1d29';
+  ctx.strokeRect(C.x - 18, C.y - 18, 18, 18);
+
+  // letters
+  ctx.fillStyle = '#1a1d29';
+  ctx.font = 'bold 18px Georgia, serif';
+  ctx.fillText('A', A.x - 22, A.y + 4);
+  ctx.fillText('B', C.x + 8, C.y + 6);
+  ctx.fillText('C', B.x + 8, B.y - 4);
+
+  // angle alpha at A
+  if (phase >= 1) {
+    ctx.strokeStyle = '#f59e0b';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(A.x, A.y, 32, -Math.atan2(B.y - A.y, B.x - A.x), 0);
+    ctx.stroke();
+    ctx.fillStyle = '#f59e0b';
+    ctx.font = 'bold 18px Georgia';
+    ctx.fillText('\u03B1', A.x + 38, A.y - 6);
+  }
+
+  // dependant on the ratio: highlight sides based on phase
+  const colors = {
+    opp: '#ef4444',
+    adj: '#0284c7',
+    hyp: '#16a34a'
+  };
+
+  function drawSide(side, color, w) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = w;
+    ctx.beginPath();
+    if (side === 'adj') { ctx.moveTo(A.x, A.y); ctx.lineTo(C.x, C.y); }
+    if (side === 'opp') { ctx.moveTo(C.x, C.y); ctx.lineTo(B.x, B.y); }
+    if (side === 'hyp') { ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); }
+    ctx.stroke();
+  }
+
+  let rule, formulaText;
+  if (ratioName === 'cos') {
+    if (phase >= 2) drawSide('adj', colors.adj, phase === 2 ? 5 : 3);
+    if (phase >= 3) drawSide('hyp', colors.hyp, phase === 3 ? 5 : 3);
+    formulaText = 'cos(\u03B1) = adjacent / hypot\u00E9nuse';
+  } else if (ratioName === 'sin') {
+    if (phase >= 2) drawSide('opp', colors.opp, phase === 2 ? 5 : 3);
+    if (phase >= 3) drawSide('hyp', colors.hyp, phase === 3 ? 5 : 3);
+    formulaText = 'sin(\u03B1) = oppos\u00E9 / hypot\u00E9nuse';
+  } else if (ratioName === 'tan') {
+    if (phase >= 2) drawSide('opp', colors.opp, phase === 2 ? 5 : 3);
+    if (phase >= 3) drawSide('adj', colors.adj, phase === 3 ? 5 : 3);
+    formulaText = 'tan(\u03B1) = oppos\u00E9 / adjacent';
+  }
+
+  if (phase === 4) {
+    ctx.fillStyle = '#1a1d29';
+    ctx.fillRect(150, 90, 320, 60);
+    ctx.fillStyle = '#fbf8f3';
+    ctx.font = 'bold 18px "Courier New"';
+    ctx.fillText(formulaText, 165, 128);
+  }
+}
+
+function drawCos(p) { drawTrigBase(document.getElementById('cv-cos'), p, 'cos'); }
+function drawSin(p) { drawTrigBase(document.getElementById('cv-sin'), p, 'sin'); }
+function drawTan(p) { drawTrigBase(document.getElementById('cv-tan'), p, 'tan'); }
+
+function phaseCos(p) {
+  drawCos(p);
+  const txt = [
+    '\u00C9tape 1 \u00B7 On choisit un angle aigu (ici \u03B1 en A).',
+    '\u00C9tape 2 \u00B7 On rep\u00E8re le c\u00F4t\u00E9 ADJACENT \u00E0 \u03B1 (en bleu, AC).',
+    '\u00C9tape 3 \u00B7 On rep\u00E8re l\u2019HYPOT\u00C9NUSE (en vert, AB).',
+    '\u00C9tape 4 \u00B7 Le COSINUS = adjacent / hypot\u00E9nuse.'
+  ];
+  document.getElementById('lg-cos').textContent = txt[p - 1];
+  setActiveBtn('cv-cos', p);
+}
+function phaseSin(p) {
+  drawSin(p);
+  const txt = [
+    '\u00C9tape 1 \u00B7 On choisit un angle aigu \u03B1.',
+    '\u00C9tape 2 \u00B7 On rep\u00E8re le c\u00F4t\u00E9 OPPOS\u00C9 \u00E0 \u03B1 (en rouge, BC).',
+    '\u00C9tape 3 \u00B7 On rep\u00E8re l\u2019HYPOT\u00C9NUSE (en vert, AB).',
+    '\u00C9tape 4 \u00B7 Le SINUS = oppos\u00E9 / hypot\u00E9nuse.'
+  ];
+  document.getElementById('lg-sin').textContent = txt[p - 1];
+  setActiveBtn('cv-sin', p);
+}
+function phaseTan(p) {
+  drawTan(p);
+  const txt = [
+    '\u00C9tape 1 \u00B7 On choisit un angle aigu \u03B1.',
+    '\u00C9tape 2 \u00B7 On rep\u00E8re le c\u00F4t\u00E9 OPPOS\u00C9 (en rouge).',
+    '\u00C9tape 3 \u00B7 On rep\u00E8re le c\u00F4t\u00E9 ADJACENT (en bleu).',
+    '\u00C9tape 4 \u00B7 La TANGENTE = oppos\u00E9 / adjacent.'
+  ];
+  document.getElementById('lg-tan').textContent = txt[p - 1];
+  setActiveBtn('cv-tan', p);
+}
+
+function setActiveBtn(canvasId, phase) {
+  const cv = document.getElementById(canvasId);
+  if (!cv) return;
+  const buttons = cv.parentElement.querySelectorAll('.demo-controls .demo-btn');
+  buttons.forEach((b, i) => b.classList.toggle('active', i + 1 === phase));
+}
+
+/* =====================================================
+   CANVAS &middot; DROITE LIN&Eacute;AIRE
+===================================================== */
+function drawAxes(ctx, W, H, ox, oy, sx, sy, xMin, xMax, yMin, yMax) {
+  // grid
+  ctx.strokeStyle = 'rgba(26,29,41,0.08)';
+  ctx.lineWidth = 1;
+  for (let x = xMin; x <= xMax; x++) {
+    const px = ox + x * sx;
+    ctx.beginPath(); ctx.moveTo(px, 20); ctx.lineTo(px, H - 30); ctx.stroke();
+  }
+  for (let y = yMin; y <= yMax; y++) {
+    const py = oy - y * sy;
+    ctx.beginPath(); ctx.moveTo(40, py); ctx.lineTo(W - 20, py); ctx.stroke();
+  }
+  // axes
+  ctx.strokeStyle = '#1a1d29'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(40, oy); ctx.lineTo(W - 20, oy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(ox, 20); ctx.lineTo(ox, H - 30); ctx.stroke();
+  // arrows
+  ctx.beginPath(); ctx.moveTo(W - 20, oy); ctx.lineTo(W - 28, oy - 5); ctx.lineTo(W - 28, oy + 5); ctx.closePath(); ctx.fillStyle = '#1a1d29'; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(ox, 20); ctx.lineTo(ox - 5, 28); ctx.lineTo(ox + 5, 28); ctx.closePath(); ctx.fill();
+  // labels
+  ctx.font = 'bold 12px "Courier New"';
+  ctx.fillStyle = '#1a1d29';
+  ctx.fillText('x', W - 16, oy + 5);
+  ctx.fillText('y', ox - 14, 18);
+  ctx.fillText('O', ox - 12, oy + 14);
+  // ticks
+  ctx.font = '11px "Courier New"';
+  ctx.fillStyle = '#4a4f5e';
+  for (let x = xMin; x <= xMax; x++) {
+    if (x === 0) continue;
+    ctx.fillText(x, ox + x * sx - 4, oy + 14);
+  }
+  for (let y = yMin; y <= yMax; y++) {
+    if (y === 0) continue;
+    ctx.fillText(y, ox - 16, oy - y * sy + 4);
+  }
+}
+
+function drawDroite(phase) {
+  const cv = document.getElementById('cv-droite'); if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#fbf8f3'; ctx.fillRect(0, 0, W, H);
+
+  const ox = 350, oy = 200, sx = 50, sy = 35;
+  drawAxes(ctx, W, H, ox, oy, sx, sy, -5, 6, -4, 4);
+
+  // f(x) = 2x &mdash; example
+  const a = 2;
+
+  // Phase 1: just origin
+  if (phase >= 1) {
+    ctx.fillStyle = '#16a34a';
+    ctx.beginPath(); ctx.arc(ox, oy, 7, 0, Math.PI * 2); ctx.fill();
+    if (phase === 1) {
+      ctx.fillStyle = '#16a34a'; ctx.font = 'bold 13px "Courier New"';
+      ctx.fillText('O (0; 0)', ox + 12, oy - 12);
+    }
+  }
+  // Phase 2: point A(1; 2)
+  if (phase >= 2) {
+    const px = ox + 1 * sx, py = oy - 2 * sy;
+    ctx.fillStyle = '#f59e0b';
+    ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fill();
+    // dashed lines
+    ctx.strokeStyle = '#f59e0b'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(px, oy); ctx.lineTo(px, py); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ox, py); ctx.lineTo(px, py); ctx.stroke();
+    ctx.setLineDash([]);
+    if (phase === 2) {
+      ctx.fillStyle = '#f59e0b'; ctx.font = 'bold 13px "Courier New"';
+      ctx.fillText('A (1; 2)', px + 10, py - 8);
+    }
+  }
+  // Phase 3 & 4: full line
+  if (phase >= 3) {
+    ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    const xL = -4, xR = 4;
+    ctx.moveTo(ox + xL * sx, oy - a * xL * sy);
+    ctx.lineTo(ox + xR * sx, oy - a * xR * sy);
+    ctx.stroke();
+    if (phase === 3) {
+      ctx.fillStyle = '#0284c7';
+      ctx.font = 'bold 14px "Courier New"';
+      ctx.fillText('f(x) = 2x', 80, 80);
+    }
+  }
+  // Phase 4: read another point
+  if (phase === 4) {
+    // read at x = 1.5
+    const x4 = 1.5, y4 = a * x4;
+    const px = ox + x4 * sx, py = oy - y4 * sy;
+    ctx.strokeStyle = '#ef4444'; ctx.setLineDash([3, 3]); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(px, oy); ctx.lineTo(px, py); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ox, py); ctx.lineTo(px, py); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#ef4444';
+    ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.font = 'bold 13px "Courier New"';
+    ctx.fillText(`f(1,5) = ${y4}`, px + 12, py - 6);
+  }
+}
+function phaseDroite(p) {
+  drawDroite(p);
+  const txt = [
+    '\u00C9tape 1 \u00B7 La droite passe TOUJOURS par l\u2019origine O(0;0).',
+    '\u00C9tape 2 \u00B7 On calcule un autre point : f(1) = 2\u00D71 = 2, donc A(1; 2).',
+    '\u00C9tape 3 \u00B7 On trace la droite passant par O et A.',
+    '\u00C9tape 4 \u00B7 On peut lire f(1,5) = 3 directement sur la droite.'
+  ];
+  document.getElementById('lg-droite').textContent = txt[p - 1];
+  setActiveBtn('cv-droite', p);
+}
+
+/* =====================================================
+   CANVAS &middot; PENTES VARIABLES
+===================================================== */
+function drawPentes(phase) {
+  const cv = document.getElementById('cv-pentes'); if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#fbf8f3'; ctx.fillRect(0, 0, W, H);
+
+  const ox = 350, oy = 200, sx = 50, sy = 35;
+  drawAxes(ctx, W, H, ox, oy, sx, sy, -5, 6, -4, 4);
+
+  const slopes = [
+    { a: 1,    color: '#16a34a', label: 'a = 1' },
+    { a: 2,    color: '#0284c7', label: 'a = 2' },
+    { a: 0.5,  color: '#f59e0b', label: 'a = 0,5' },
+    { a: -1,   color: '#ef4444', label: 'a = -1' }
+  ];
+  const cur = slopes[phase - 1];
+
+  // draw all faded
+  slopes.forEach((s, i) => {
+    const isCurrent = (i + 1 === phase);
+    ctx.strokeStyle = s.color;
+    ctx.globalAlpha = isCurrent ? 1 : 0.18;
+    ctx.lineWidth = isCurrent ? 4 : 2;
+    ctx.beginPath();
+    const xL = -4, xR = 4;
+    let yL = s.a * xL, yR = s.a * xR;
+    if (yL > 4) { xL = 4 / s.a; yL = 4; }
+    if (yL < -4) { xL = -4 / s.a; yL = -4; }
+    if (yR > 4) { xR = 4 / s.a; yR = 4; }
+    if (yR < -4) { xR = -4 / s.a; yR = -4; }
+    ctx.moveTo(ox + xL * sx, oy - yL * sy);
+    ctx.lineTo(ox + xR * sx, oy - yR * sy);
+    ctx.stroke();
+  });
+  ctx.globalAlpha = 1;
+
+  // Highlight equation of current
+  ctx.fillStyle = cur.color;
+  ctx.fillRect(60, 60, 200, 40);
+  ctx.fillStyle = '#fbf8f3';
+  ctx.font = 'bold 16px "Courier New"';
+  ctx.fillText(`f(x) = ${cur.a}x`, 80, 86);
+}
+function phasePentes(p) {
+  drawPentes(p);
+  const txt = [
+    '\u00C9tape 1 \u00B7 a = 1 \u00B7 pente moyenne, droite \u00E0 45\u00B0.',
+    '\u00C9tape 2 \u00B7 a = 2 \u00B7 plus a est grand, plus la droite est raide.',
+    '\u00C9tape 3 \u00B7 a = 0,5 \u00B7 plus a est petit, plus la droite est plate.',
+    '\u00C9tape 4 \u00B7 a = -1 \u00B7 a n\u00E9gatif : la droite descend.'
+  ];
+  document.getElementById('lg-pentes').textContent = txt[p - 1];
+  setActiveBtn('cv-pentes', p);
+}
+
+/* =====================================================
+   EXERCICES TRIGO
+===================================================== */
+let exoTrigoInited = false;
+let exoTrigoData = [];
+let exoTrigoState = [];
+
+function makeTrigSVG(opts) {
+  // opts: { adjLabel, oppLabel, hypLabel, angleLabel }
+  const w = 320, h = 220;
+  const A = { x: 50, y: 180 };
+  const C = { x: 270, y: 180 };
+  const B = { x: 270, y: 40 };
+  return `
+    <svg class="exo-svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+      <polygon points="${A.x},${A.y} ${C.x},${C.y} ${B.x},${B.y}" fill="#fbf8f3" stroke="#1a1d29" stroke-width="2"/>
+      <rect x="${C.x - 14}" y="${C.y - 14}" width="14" height="14" fill="none" stroke="#1a1d29" stroke-width="1.5"/>
+      <path d="M ${A.x + 28} ${A.y} A 28 28 0 0 0 ${A.x + 28 * Math.cos(-Math.atan2(B.y - A.y, B.x - A.x))} ${A.y + 28 * Math.sin(-Math.atan2(B.y - A.y, B.x - A.x))}" fill="none" stroke="#f59e0b" stroke-width="2"/>
+      <text x="${A.x + 30}" y="${A.y - 4}" font-family="Georgia" font-size="16" font-weight="bold" fill="#f59e0b">${opts.angleLabel || ''}</text>
+      <text x="${A.x - 18}" y="${A.y + 6}" font-family="Georgia" font-size="16" font-weight="bold">A</text>
+      <text x="${C.x + 6}" y="${C.y + 6}" font-family="Georgia" font-size="16" font-weight="bold">B</text>
+      <text x="${B.x + 6}" y="${B.y - 4}" font-family="Georgia" font-size="16" font-weight="bold">C</text>
+      <text x="155" y="${A.y + 18}" font-family="Courier New" font-size="13" fill="#0284c7" text-anchor="middle">${opts.adjLabel || ''}</text>
+      <text x="${C.x + 12}" y="115" font-family="Courier New" font-size="13" fill="#ef4444">${opts.oppLabel || ''}</text>
+      <text x="135" y="100" font-family="Courier New" font-size="13" fill="#16a34a" text-anchor="middle" transform="rotate(-32 155 110)">${opts.hypLabel || ''}</text>
+    </svg>
+  `;
+}
+
+function buildExoTrigoData() {
+  return [
+    {
+      type: 'choice',
+      svg: makeTrigSVG({ angleLabel: '\u03B1', adjLabel: '? cm', hypLabel: '10 cm' }),
+      question: 'Pour calculer le c\u00F4t\u00E9 AB (adjacent \u00E0 \u03B1) connaissant l\u2019hypot\u00E9nuse AC = 10 cm et l\u2019angle \u03B1 = 40\u00B0, quelle formule utiliser ?',
+      choices: ['cos(\u03B1) = AB / AC', 'sin(\u03B1) = AB / AC', 'tan(\u03B1) = AB / AC', 'cos(\u03B1) = AC / AB'],
+      correct: 0,
+      explain: 'On a l\u2019adjacent et l\u2019hypot\u00E9nuse \u2192 c\u2019est le COSINUS (CAH).'
+    },
+    {
+      type: 'numeric',
+      svg: makeTrigSVG({ angleLabel: '35\u00B0', hypLabel: '12 cm', adjLabel: '? cm' }),
+      question: 'Dans ce triangle, AC = 12 cm et l\u2019angle \u03B1 = 35\u00B0. Calcule la longueur AB (arrondie au dixi\u00E8me).',
+      hint: 'cos(35\u00B0) = AB / 12',
+      answer: 12 * Math.cos(35 * Math.PI / 180),
+      tolerance: 0.15,
+      unit: 'cm',
+      explain: 'AB = 12 \u00D7 cos(35\u00B0) \u2248 9,8 cm.'
+    },
+    {
+      type: 'numeric',
+      svg: makeTrigSVG({ angleLabel: '50\u00B0', hypLabel: '8 cm', oppLabel: '? cm' }),
+      question: 'AC est l\u2019hypot\u00E9nuse (8 cm), \u03B1 = 50\u00B0. Calcule le c\u00F4t\u00E9 BC oppos\u00E9 \u00E0 \u03B1 (au dixi\u00E8me).',
+      hint: 'sin(50\u00B0) = BC / 8',
+      answer: 8 * Math.sin(50 * Math.PI / 180),
+      tolerance: 0.15,
+      unit: 'cm',
+      explain: 'BC = 8 \u00D7 sin(50\u00B0) \u2248 6,1 cm.'
+    },
+    {
+      type: 'numeric',
+      svg: makeTrigSVG({ angleLabel: '\u03B1', adjLabel: '6 cm', oppLabel: '4 cm' }),
+      question: 'On conna\u00EEt AB = 6 cm (adjacent) et BC = 4 cm (oppos\u00E9). Calcule l\u2019angle \u03B1 (au degr\u00E9 pr\u00E8s).',
+      hint: 'tan(\u03B1) = 4 / 6',
+      answer: Math.atan(4 / 6) * 180 / Math.PI,
+      tolerance: 1,
+      unit: '\u00B0',
+      explain: '\u03B1 = tan\u207B\u00B9(4/6) \u2248 34\u00B0.'
+    },
+    {
+      type: 'choice',
+      svg: makeTrigSVG({ angleLabel: '\u03B1', oppLabel: '5 cm', hypLabel: '10 cm' }),
+      question: 'On a BC = 5 cm (oppos\u00E9 \u00E0 \u03B1) et AC = 10 cm (hypot\u00E9nuse). Quelle est la valeur de \u03B1 ?',
+      choices: ['30\u00B0', '45\u00B0', '60\u00B0', '90\u00B0'],
+      correct: 0,
+      explain: 'sin(\u03B1) = 5/10 = 0,5 donc \u03B1 = 30\u00B0.'
+    },
+    {
+      type: 'choice',
+      svg: makeTrigSVG({ angleLabel: '\u03B1', adjLabel: '? cm', oppLabel: '? cm', hypLabel: '15 cm' }),
+      question: 'Tu connais l\u2019hypot\u00E9nuse (15 cm) et l\u2019angle \u03B1. Tu cherches le c\u00F4t\u00E9 oppos\u00E9 \u00E0 \u03B1. Quelle formule choisir ?',
+      choices: ['cos', 'sin', 'tan', 'aucune'],
+      correct: 1,
+      explain: 'Oppos\u00E9 + Hypot\u00E9nuse \u2192 SOH \u2192 SINUS.'
+    }
+  ];
+}
+
+function initExoTrigo() {
+  exoTrigoInited = true;
+  exoTrigoData = buildExoTrigoData();
+  exoTrigoState = exoTrigoData.map(() => ({ done: false, ok: false }));
+  renderExoTrigo();
+}
+
+function renderExoTrigo() {
+  const list = document.getElementById('exo-trigo-list');
+  list.innerHTML = '';
+  document.getElementById('exo-trigo-final').style.display = 'none';
+
+  // Progress
+  const prog = document.getElementById('prog-trigo');
+  prog.innerHTML = '';
+  exoTrigoData.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'exo-dot' + (exoTrigoState[i].done ? (exoTrigoState[i].ok ? ' done' : ' wrong') : '');
+    prog.appendChild(d);
+  });
+
+  exoTrigoData.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'exo-card';
+    let inner = `<div class="exo-num">QUESTION ${(i+1).toString().padStart(2,'0')} / 06</div>`;
+    inner += `<div class="exo-question">${q.question}</div>`;
+    if (q.svg) inner += q.svg;
+
+    if (q.type === 'choice') {
+      inner += `<div class="exo-choices" id="choices-trigo-${i}">`;
+      q.choices.forEach((c, ci) => {
+        inner += `<div class="exo-choice" data-i="${ci}" onclick="selectChoiceTrigo(${i}, ${ci})">${c}</div>`;
+      });
+      inner += `</div>`;
+      inner += `<button class="exo-validate" id="val-trigo-${i}" onclick="validateTrigo(${i})" disabled>Valider</button>`;
+    } else if (q.type === 'numeric') {
+      inner += `<div class="exo-input-row"><span class="exo-label">R\u00E9ponse :</span>`;
+      inner += `<input type="text" class="exo-input" id="inp-trigo-${i}" placeholder="0,0">`;
+      if (q.unit) inner += `<span class="exo-label">${q.unit}</span>`;
+      inner += `</div>`;
+      if (q.hint) inner += `<div style="font-family:var(--mono);font-size:12px;color:var(--ink-light);">Indice : ${q.hint}</div>`;
+      inner += `<button class="exo-validate" onclick="validateTrigo(${i})">Valider</button>`;
+    }
+    inner += `<div class="exo-feedback" id="fb-trigo-${i}"></div>`;
+
+    card.innerHTML = inner;
+    list.appendChild(card);
+  });
+}
+
+let exoTrigoSelected = {};
+function selectChoiceTrigo(qi, ci) {
+  if (exoTrigoState[qi].done) return;
+  exoTrigoSelected[qi] = ci;
+  document.querySelectorAll(`#choices-trigo-${qi} .exo-choice`).forEach((el, i) => {
+    el.classList.toggle('selected', i === ci);
+  });
+  document.getElementById(`val-trigo-${qi}`).disabled = false;
+}
+
+function validateTrigo(qi) {
+  const q = exoTrigoData[qi];
+  const fb = document.getElementById(`fb-trigo-${qi}`);
+  let ok = false;
+
+  if (q.type === 'choice') {
+    const sel = exoTrigoSelected[qi];
+    if (sel === undefined) return;
+    ok = (sel === q.correct);
+    document.querySelectorAll(`#choices-trigo-${qi} .exo-choice`).forEach((el, i) => {
+      el.classList.remove('selected');
+      if (i === q.correct) el.classList.add('correct');
+      else if (i === sel) el.classList.add('incorrect');
+    });
+  } else {
+    const inp = document.getElementById(`inp-trigo-${qi}`);
+    const val = parseFloat(inp.value.replace(',', '.'));
+    if (isNaN(val)) {
+      fb.className = 'exo-feedback show ko';
+      fb.innerHTML = `<strong>Pas de r\u00E9ponse</strong>Saisis un nombre pour valider.`;
+      return;
+    }
+    ok = Math.abs(val - q.answer) <= q.tolerance;
+    inp.disabled = true;
+  }
+
+  exoTrigoState[qi] = { done: true, ok: ok };
+  fb.className = 'exo-feedback show ' + (ok ? 'ok' : 'ko');
+  fb.innerHTML = `<strong>${ok ? 'Bonne r\u00E9ponse !' : 'R\u00E9ponse incorrecte'}</strong>${q.explain}`;
+
+  // disable validate
+  const btn = document.querySelector(`#fb-trigo-${qi}`).previousElementSibling;
+  if (btn && btn.classList.contains('exo-validate')) btn.disabled = true;
+
+  // Update progress
+  const prog = document.getElementById('prog-trigo');
+  prog.children[qi].className = 'exo-dot ' + (ok ? 'done' : 'wrong');
+
+  // Check if all done
+  if (exoTrigoState.every(s => s.done)) {
+    const score = exoTrigoState.filter(s => s.ok).length;
+    document.getElementById('trigo-final-score').textContent = `${score} / 6`;
+    let msg = '';
+    if (score === 6) msg = 'Score parfait ! Tu es au top !';
+    else if (score >= 4) msg = 'Tr\u00E8s bien ! Continue \u00E0 t\u2019entra\u00EEner.';
+    else if (score >= 2) msg = 'Pas mal. Reviens sur le cours pour consolider.';
+    else msg = 'Reprends le cours, tu vas y arriver !';
+    document.getElementById('trigo-final-msg').textContent = msg;
+    document.getElementById('exo-trigo-final').style.display = 'block';
+    document.getElementById('exo-trigo-final').scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+/* =====================================================
+   EXERCICES FONCTIONS
+===================================================== */
+let exoFoncInited = false;
+let exoFoncData = [];
+let exoFoncState = [];
+let exoFoncSelected = {};
+
+function makeLineSVG(a, opts = {}) {
+  const w = 280, h = 200;
+  const ox = w / 2, oy = h / 2;
+  const sx = 22, sy = 22;
+  let g = `<svg class="exo-svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">`;
+  g += `<rect width="${w}" height="${h}" fill="#fbf8f3"/>`;
+  // grid
+  for (let x = -6; x <= 6; x++) {
+    g += `<line x1="${ox + x * sx}" y1="10" x2="${ox + x * sx}" y2="${h - 10}" stroke="rgba(26,29,41,0.08)" stroke-width="1"/>`;
+  }
+  for (let y = -4; y <= 4; y++) {
+    g += `<line x1="10" y1="${oy - y * sy}" x2="${w - 10}" y2="${oy - y * sy}" stroke="rgba(26,29,41,0.08)" stroke-width="1"/>`;
+  }
+  // axes
+  g += `<line x1="10" y1="${oy}" x2="${w - 10}" y2="${oy}" stroke="#1a1d29" stroke-width="1.5"/>`;
+  g += `<line x1="${ox}" y1="10" x2="${ox}" y2="${h - 10}" stroke="#1a1d29" stroke-width="1.5"/>`;
+
+  // line f(x) = ax
+  let xL = -6, xR = 6;
+  let yL = a * xL, yR = a * xR;
+  if (yL > 4) { xL = 4 / a; yL = 4; }
+  if (yL < -4) { xL = -4 / a; yL = -4; }
+  if (yR > 4) { xR = 4 / a; yR = 4; }
+  if (yR < -4) { xR = -4 / a; yR = -4; }
+  g += `<line x1="${ox + xL * sx}" y1="${oy - yL * sy}" x2="${ox + xR * sx}" y2="${oy - yR * sy}" stroke="${opts.color || '#0284c7'}" stroke-width="3"/>`;
+
+  // ticks numbers
+  for (let x = -5; x <= 5; x += 1) {
+    if (x === 0) continue;
+    g += `<text x="${ox + x * sx - 4}" y="${oy + 12}" font-size="9" font-family="Courier New" fill="#4a4f5e">${x}</text>`;
+  }
+  for (let y = -3; y <= 3; y += 1) {
+    if (y === 0) continue;
+    g += `<text x="${ox - 14}" y="${oy - y * sy + 4}" font-size="9" font-family="Courier New" fill="#4a4f5e">${y}</text>`;
+  }
+  g += `<text x="${ox + 4}" y="${oy + 12}" font-size="11" font-family="Georgia" font-weight="bold">O</text>`;
+
+  // optional point marker
+  if (opts.point) {
+    const px = ox + opts.point.x * sx, py = oy - opts.point.y * sy;
+    g += `<circle cx="${px}" cy="${py}" r="5" fill="#ef4444"/>`;
+    g += `<line x1="${px}" y1="${oy}" x2="${px}" y2="${py}" stroke="#ef4444" stroke-dasharray="3,3" stroke-width="1.5"/>`;
+    g += `<line x1="${ox}" y1="${py}" x2="${px}" y2="${py}" stroke="#ef4444" stroke-dasharray="3,3" stroke-width="1.5"/>`;
+  }
+
+  g += `</svg>`;
+  return g;
+}
+
+function buildExoFoncData() {
+  return [
+    {
+      type: 'numeric',
+      question: 'Soit la fonction lin\u00E9aire f(x) = 5x. Calcule l\u2019image de 7.',
+      hint: 'Remplace x par 7 dans la formule.',
+      answer: 35,
+      tolerance: 0.01,
+      explain: 'f(7) = 5 \u00D7 7 = 35.'
+    },
+    {
+      type: 'numeric',
+      question: 'Soit la fonction lin\u00E9aire g(x) = -3x. Calcule l\u2019ant\u00E9c\u00E9dent de 21 par g.',
+      hint: '-3 \u00D7 x = 21, donc x = ?',
+      answer: -7,
+      tolerance: 0.01,
+      explain: '-3x = 21 \u2192 x = 21 / (-3) = -7.'
+    },
+    {
+      type: 'choice',
+      svg: makeLineSVG(2),
+      question: 'Quelle est l\u2019\u00E9quation de cette droite ?',
+      choices: ['f(x) = 0,5x', 'f(x) = x', 'f(x) = 2x', 'f(x) = 4x'],
+      correct: 2,
+      explain: 'Quand x augmente de 1, y augmente de 2 \u2192 a = 2.'
+    },
+    {
+      type: 'choice',
+      svg: makeLineSVG(-1),
+      question: 'Quelle est l\u2019\u00E9quation de cette droite ?',
+      choices: ['f(x) = x', 'f(x) = -x', 'f(x) = -2x', 'f(x) = 0,5x'],
+      correct: 1,
+      explain: 'La droite descend (a n\u00E9gatif) avec une pente de -1.'
+    },
+    {
+      type: 'choice',
+      question: 'Une boulang\u00E8re vend des baguettes \u00E0 1,20\u00A0\u20AC. Quelle fonction lin\u00E9aire mod\u00E9lise le prix P en fonction du nombre n de baguettes ?',
+      choices: ['P(n) = 1,20', 'P(n) = 1,20 + n', 'P(n) = 1,20 \u00D7 n', 'P(n) = n / 1,20'],
+      correct: 2,
+      explain: 'Le prix est proportionnel au nombre, coefficient 1,20.'
+    },
+    {
+      type: 'numeric',
+      svg: makeLineSVG(0.5, { point: { x: 4, y: 2 } }),
+      question: 'Lis le coefficient a de la droite ci-dessus.',
+      hint: 'Quand x = 4, y = 2. Donc a = ?',
+      answer: 0.5,
+      tolerance: 0.01,
+      explain: 'a = 2 / 4 = 0,5. La droite a pour \u00E9quation f(x) = 0,5x.'
+    }
+  ];
+}
+
+function initExoFonc() {
+  exoFoncInited = true;
+  exoFoncData = buildExoFoncData();
+  exoFoncState = exoFoncData.map(() => ({ done: false, ok: false }));
+  renderExoFonc();
+}
+
+function renderExoFonc() {
+  const list = document.getElementById('exo-fonc-list');
+  list.innerHTML = '';
+  document.getElementById('exo-fonc-final').style.display = 'none';
+
+  const prog = document.getElementById('prog-fonc');
+  prog.innerHTML = '';
+  exoFoncData.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'exo-dot' + (exoFoncState[i].done ? (exoFoncState[i].ok ? ' done' : ' wrong') : '');
+    prog.appendChild(d);
+  });
+
+  exoFoncData.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'exo-card';
+    let inner = `<div class="exo-num">QUESTION ${(i+1).toString().padStart(2,'0')} / 06</div>`;
+    inner += `<div class="exo-question">${q.question}</div>`;
+    if (q.svg) inner += q.svg;
+
+    if (q.type === 'choice') {
+      inner += `<div class="exo-choices" id="choices-fonc-${i}">`;
+      q.choices.forEach((c, ci) => {
+        inner += `<div class="exo-choice" data-i="${ci}" onclick="selectChoiceFonc(${i}, ${ci})">${c}</div>`;
+      });
+      inner += `</div>`;
+      inner += `<button class="exo-validate" id="val-fonc-${i}" onclick="validateFonc(${i})" disabled>Valider</button>`;
+    } else if (q.type === 'numeric') {
+      inner += `<div class="exo-input-row"><span class="exo-label">R\u00E9ponse :</span>`;
+      inner += `<input type="text" class="exo-input" id="inp-fonc-${i}" placeholder="0">`;
+      inner += `</div>`;
+      if (q.hint) inner += `<div style="font-family:var(--mono);font-size:12px;color:var(--ink-light);">Indice : ${q.hint}</div>`;
+      inner += `<button class="exo-validate" onclick="validateFonc(${i})">Valider</button>`;
+    }
+    inner += `<div class="exo-feedback" id="fb-fonc-${i}"></div>`;
+
+    card.innerHTML = inner;
+    list.appendChild(card);
+  });
+}
+
+function selectChoiceFonc(qi, ci) {
+  if (exoFoncState[qi].done) return;
+  exoFoncSelected[qi] = ci;
+  document.querySelectorAll(`#choices-fonc-${qi} .exo-choice`).forEach((el, i) => {
+    el.classList.toggle('selected', i === ci);
+  });
+  document.getElementById(`val-fonc-${qi}`).disabled = false;
+}
+
+function validateFonc(qi) {
+  const q = exoFoncData[qi];
+  const fb = document.getElementById(`fb-fonc-${qi}`);
+  let ok = false;
+
+  if (q.type === 'choice') {
+    const sel = exoFoncSelected[qi];
+    if (sel === undefined) return;
+    ok = (sel === q.correct);
+    document.querySelectorAll(`#choices-fonc-${qi} .exo-choice`).forEach((el, i) => {
+      el.classList.remove('selected');
+      if (i === q.correct) el.classList.add('correct');
+      else if (i === sel) el.classList.add('incorrect');
+    });
+  } else {
+    const inp = document.getElementById(`inp-fonc-${qi}`);
+    const val = parseFloat(inp.value.replace(',', '.'));
+    if (isNaN(val)) {
+      fb.className = 'exo-feedback show ko';
+      fb.innerHTML = `<strong>Pas de r\u00E9ponse</strong>Saisis un nombre pour valider.`;
+      return;
+    }
+    ok = Math.abs(val - q.answer) <= q.tolerance;
+    inp.disabled = true;
+  }
+
+  exoFoncState[qi] = { done: true, ok: ok };
+  fb.className = 'exo-feedback show ' + (ok ? 'ok' : 'ko');
+  fb.innerHTML = `<strong>${ok ? 'Bonne r\u00E9ponse !' : 'R\u00E9ponse incorrecte'}</strong>${q.explain}`;
+
+  const btn = document.querySelector(`#fb-fonc-${qi}`).previousElementSibling;
+  if (btn && btn.classList.contains('exo-validate')) btn.disabled = true;
+
+  const prog = document.getElementById('prog-fonc');
+  prog.children[qi].className = 'exo-dot ' + (ok ? 'done' : 'wrong');
+
+  if (exoFoncState.every(s => s.done)) {
+    const score = exoFoncState.filter(s => s.ok).length;
+    document.getElementById('fonc-final-score').textContent = `${score} / 6`;
+    let msg = '';
+    if (score === 6) msg = 'Score parfait !';
+    else if (score >= 4) msg = 'Tr\u00E8s bon score !';
+    else if (score >= 2) msg = 'Encore un peu d\u2019entra\u00EEnement.';
+    else msg = 'Reprends le cours, tu vas y arriver !';
+    document.getElementById('fonc-final-msg').textContent = msg;
+    document.getElementById('exo-fonc-final').style.display = 'block';
+    document.getElementById('exo-fonc-final').scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+/* =====================================================
+   JEU 1 : TRIGO QUEST
+===================================================== */
+let tqState = null;
+let tqTimer = null;
+
+function startTrigoQuest() {
+  tqState = { level: 1, score: 0, lives: 3, totalLevels: 10, current: null };
+  document.getElementById('hud-trigo').style.display = 'grid';
+  nextTrigoLevel();
+}
+
+function generateTrigoLevel(level) {
+  // Difficulty: levels 1-3 simple, 4-7 medium, 8-10 hard
+  const types = ['side-cos', 'side-sin', 'side-tan', 'angle-cos', 'angle-sin', 'angle-tan'];
+  const idx = (level - 1) % types.length;
+  const type = types[idx];
+
+  const angle = [25, 30, 35, 40, 45, 50, 55, 60, 65][Math.floor(Math.random() * 9)];
+  const hyp = 5 + Math.floor(Math.random() * 12); // 5-16
+  let side1, side2, ans, question, svg;
+  const angleR = angle * Math.PI / 180;
+
+  if (type === 'side-cos') {
+    const adj = +(hyp * Math.cos(angleR)).toFixed(1);
+    ans = adj;
+    svg = makeTrigSVG({ angleLabel: angle + '\u00B0', hypLabel: hyp + ' cm', adjLabel: '?' });
+    question = `Calcule la longueur AB <strong>(adjacent)</strong> en cm. Hypot\u00E9nuse AC = ${hyp} cm, angle = ${angle}\u00B0. Au dixi\u00E8me.`;
+  } else if (type === 'side-sin') {
+    const opp = +(hyp * Math.sin(angleR)).toFixed(1);
+    ans = opp;
+    svg = makeTrigSVG({ angleLabel: angle + '\u00B0', hypLabel: hyp + ' cm', oppLabel: '?' });
+    question = `Calcule BC <strong>(oppos\u00E9)</strong> en cm. AC = ${hyp} cm (hyp), angle = ${angle}\u00B0. Au dixi\u00E8me.`;
+  } else if (type === 'side-tan') {
+    const adj = 4 + Math.floor(Math.random() * 8);
+    const opp = +(adj * Math.tan(angleR)).toFixed(1);
+    ans = opp;
+    svg = makeTrigSVG({ angleLabel: angle + '\u00B0', adjLabel: adj + ' cm', oppLabel: '?' });
+    question = `Calcule BC <strong>(oppos\u00E9)</strong>. AB = ${adj} cm (adjacent), angle = ${angle}\u00B0. Au dixi\u00E8me.`;
+  } else if (type === 'angle-cos') {
+    const adj = 4 + Math.floor(Math.random() * 6);
+    const hyp2 = adj + 2 + Math.floor(Math.random() * 6);
+    ans = Math.round(Math.acos(adj / hyp2) * 180 / Math.PI);
+    svg = makeTrigSVG({ angleLabel: '?', adjLabel: adj + ' cm', hypLabel: hyp2 + ' cm' });
+    question = `Calcule l\u2019angle (en \u00B0). Adjacent = ${adj} cm, hypot\u00E9nuse = ${hyp2} cm. Au degr\u00E9 pr\u00E8s.`;
+  } else if (type === 'angle-sin') {
+    const opp = 3 + Math.floor(Math.random() * 5);
+    const hyp2 = opp + 3 + Math.floor(Math.random() * 5);
+    ans = Math.round(Math.asin(opp / hyp2) * 180 / Math.PI);
+    svg = makeTrigSVG({ angleLabel: '?', oppLabel: opp + ' cm', hypLabel: hyp2 + ' cm' });
+    question = `Calcule l\u2019angle. Oppos\u00E9 = ${opp} cm, hypot\u00E9nuse = ${hyp2} cm. Au degr\u00E9 pr\u00E8s.`;
+  } else { // angle-tan
+    const opp = 3 + Math.floor(Math.random() * 5);
+    const adj = 3 + Math.floor(Math.random() * 5);
+    ans = Math.round(Math.atan(opp / adj) * 180 / Math.PI);
+    svg = makeTrigSVG({ angleLabel: '?', oppLabel: opp + ' cm', adjLabel: adj + ' cm' });
+    question = `Calcule l\u2019angle. Oppos\u00E9 = ${opp} cm, adjacent = ${adj} cm. Au degr\u00E9 pr\u00E8s.`;
+  }
+
+  const tolerance = type.startsWith('angle') ? 1 : 0.3;
+  const time = type.startsWith('angle') ? 25 : 22;
+
+  return { type, question, svg, answer: ans, tolerance, time };
+}
+
+function nextTrigoLevel() {
+  if (tqState.lives <= 0 || tqState.level > tqState.totalLevels) {
+    endTrigoQuest();
+    return;
+  }
+  tqState.current = generateTrigoLevel(tqState.level);
+  document.getElementById('tq-level').textContent = `${tqState.level}/${tqState.totalLevels}`;
+  document.getElementById('tq-score').textContent = tqState.score;
+  document.getElementById('tq-lives').textContent = '\u2665'.repeat(tqState.lives);
+  startTrigoTimer(tqState.current.time);
+
+  const board = document.getElementById('board-trigo');
+  board.innerHTML = `
+    <div class="game-question">${tqState.current.question}</div>
+    <div class="game-svg-container">${tqState.current.svg}</div>
+    <div class="game-input-row">
+      <input type="text" class="game-input" id="tq-input" placeholder="R\u00E9ponse" autofocus>
+      <button class="game-btn" onclick="submitTrigoAnswer()">Valider</button>
+    </div>
+    <div class="game-feedback" id="tq-fb">&nbsp;</div>
+  `;
+  setTimeout(() => {
+    const inp = document.getElementById('tq-input');
+    if (inp) {
+      inp.focus();
+      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') submitTrigoAnswer(); });
+    }
+  }, 50);
+}
+
+function startTrigoTimer(seconds) {
+  if (tqTimer) clearInterval(tqTimer);
+  let t = seconds;
+  document.getElementById('tq-time').textContent = t + 's';
+  tqTimer = setInterval(() => {
+    t--;
+    document.getElementById('tq-time').textContent = t + 's';
+    if (t <= 0) {
+      clearInterval(tqTimer);
+      handleTrigoResult(false, 'Temps \u00E9coul\u00E9 !');
+    }
+  }, 1000);
+}
+
+function submitTrigoAnswer() {
+  if (!tqState || !tqState.current) return;
+  const inp = document.getElementById('tq-input');
+  if (!inp) return;
+  const val = parseFloat(inp.value.replace(',', '.'));
+  if (isNaN(val)) {
+    document.getElementById('tq-fb').className = 'game-feedback ko';
+    document.getElementById('tq-fb').textContent = 'Saisis un nombre.';
+    return;
+  }
+  const ok = Math.abs(val - tqState.current.answer) <= tqState.current.tolerance;
+  handleTrigoResult(ok, ok ? null : `R\u00E9ponse attendue : ${tqState.current.answer.toFixed(1).replace('.', ',')}`);
+}
+
+function handleTrigoResult(ok, note) {
+  if (tqTimer) clearInterval(tqTimer);
+  const fb = document.getElementById('tq-fb');
+  if (ok) {
+    tqState.score += 100 + tqState.level * 10;
+    fb.className = 'game-feedback ok';
+    fb.textContent = '\u2713 Correct ! +' + (100 + tqState.level * 10) + ' pts';
+  } else {
+    tqState.lives--;
+    fb.className = 'game-feedback ko';
+    fb.textContent = '\u2717 ' + (note || 'Faux.');
+  }
+  tqState.level++;
+  setTimeout(() => nextTrigoLevel(), 1400);
+}
+
+function endTrigoQuest() {
+  if (tqTimer) clearInterval(tqTimer);
+  const board = document.getElementById('board-trigo');
+  const won = tqState.lives > 0;
+  let rank = 'D\u00C9BUTANT';
+  if (tqState.score >= 1500) rank = 'EXPERT TRIGO';
+  else if (tqState.score >= 1000) rank = 'CONFIRM\u00C9';
+  else if (tqState.score >= 500) rank = 'EN PROGR\u00C8S';
+
+  board.innerHTML = `
+    <div class="game-over ${won ? 'game-over-final' : 'game-over-final lose'}">
+      <h2>${won ? 'Quest termin\u00E9e !' : 'Game Over'}</h2>
+      <div class="game-final-score">${tqState.score} pts</div>
+      <div class="game-rank">Rang : ${rank}</div>
+      <p>Niveau atteint : ${Math.min(tqState.level - 1, tqState.totalLevels)} / ${tqState.totalLevels}</p>
+      <button class="game-btn coral" onclick="startTrigoQuest()">&#8635; Rejouer</button>
+      <button class="game-btn" onclick="goHome()" style="margin-left:8px;">Accueil</button>
+    </div>
+  `;
+  document.getElementById('hud-trigo').style.display = 'none';
+}
+
+/* =====================================================
+   JEU 2 : PENTE MASTER
+===================================================== */
+let pmState = null;
+let pmTimer = null;
+
+function startPenteMaster() {
+  pmState = { round: 1, score: 0, combo: 1, totalRounds: 10, current: null };
+  document.getElementById('hud-fonc').style.display = 'grid';
+  nextPenteRound();
+}
+
+function generatePenteRound(round) {
+  // pool of slopes
+  const easyPool = [1, 2, 3, -1, -2, 0.5];
+  const medPool  = [1, 2, 3, 4, -1, -2, -3, 0.5, 1.5, -0.5];
+  const hardPool = [1, 2, 3, 4, -1, -2, -3, -4, 0.5, 1.5, 2.5, -0.5, -1.5, 0.25];
+  let pool;
+  if (round <= 3) pool = easyPool;
+  else if (round <= 7) pool = medPool;
+  else pool = hardPool;
+
+  const correctA = pool[Math.floor(Math.random() * pool.length)];
+  // Build distinct distractors
+  const distractorPool = pool.filter(x => x !== correctA);
+  const shuffled = [...distractorPool].sort(() => Math.random() - 0.5);
+  const distractors = shuffled.slice(0, 3);
+  const all = [correctA, ...distractors].sort(() => Math.random() - 0.5);
+  const correctIdx = all.indexOf(correctA);
+
+  return {
+    a: correctA,
+    options: all,
+    correct: correctIdx,
+    time: round <= 3 ? 18 : (round <= 7 ? 14 : 11)
+  };
+}
+
+function nextPenteRound() {
+  if (pmState.round > pmState.totalRounds) {
+    endPenteMaster();
+    return;
+  }
+  pmState.current = generatePenteRound(pmState.round);
+  document.getElementById('pm-round').textContent = `${pmState.round}/${pmState.totalRounds}`;
+  document.getElementById('pm-score').textContent = pmState.score;
+  document.getElementById('pm-combo').textContent = 'x' + pmState.combo;
+  startPenteTimer(pmState.current.time);
+
+  const board = document.getElementById('board-fonc');
+  // Make a bigger SVG for the game
+  const sx = 30, sy = 30;
+  const w = 360, h = 280;
+  const ox = w / 2, oy = h / 2;
+  let svg = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="background:#fbf8f3;border:2px solid #1a1d29;">`;
+  // grid
+  for (let x = -6; x <= 6; x++) {
+    svg += `<line x1="${ox + x * sx}" y1="10" x2="${ox + x * sx}" y2="${h - 10}" stroke="rgba(26,29,41,0.08)" stroke-width="1"/>`;
+  }
+  for (let y = -4; y <= 4; y++) {
+    svg += `<line x1="10" y1="${oy - y * sy}" x2="${w - 10}" y2="${oy - y * sy}" stroke="rgba(26,29,41,0.08)" stroke-width="1"/>`;
+  }
+  // axes
+  svg += `<line x1="10" y1="${oy}" x2="${w - 10}" y2="${oy}" stroke="#1a1d29" stroke-width="2"/>`;
+  svg += `<line x1="${ox}" y1="10" x2="${ox}" y2="${h - 10}" stroke="#1a1d29" stroke-width="2"/>`;
+  // arrows
+  svg += `<polygon points="${w-10},${oy} ${w-18},${oy-5} ${w-18},${oy+5}" fill="#1a1d29"/>`;
+  svg += `<polygon points="${ox},10 ${ox-5},18 ${ox+5},18" fill="#1a1d29"/>`;
+  // ticks
+  for (let x = -5; x <= 5; x += 1) {
+    if (x === 0) continue;
+    svg += `<text x="${ox + x * sx - 5}" y="${oy + 14}" font-size="10" font-family="Courier New" fill="#4a4f5e">${x}</text>`;
+  }
+  for (let y = -3; y <= 3; y += 1) {
+    if (y === 0) continue;
+    svg += `<text x="${ox - 16}" y="${oy - y * sy + 4}" font-size="10" font-family="Courier New" fill="#4a4f5e">${y}</text>`;
+  }
+  // line
+  const a = pmState.current.a;
+  let xL = -6, xR = 6;
+  let yL = a * xL, yR = a * xR;
+  if (yL > 4) { xL = 4 / a; yL = 4; }
+  if (yL < -4) { xL = -4 / a; yL = -4; }
+  if (yR > 4) { xR = 4 / a; yR = 4; }
+  if (yR < -4) { xR = -4 / a; yR = -4; }
+  svg += `<line x1="${ox + xL * sx}" y1="${oy - yL * sy}" x2="${ox + xR * sx}" y2="${oy - yR * sy}" stroke="#ef4444" stroke-width="3.5"/>`;
+  svg += `</svg>`;
+
+  let optsHTML = '';
+  pmState.current.options.forEach((opt, i) => {
+    const txt = opt === 1 ? 'f(x) = x'
+              : opt === -1 ? 'f(x) = -x'
+              : 'f(x) = ' + String(opt).replace('.', ',') + 'x';
+    optsHTML += `<div class="game-option" data-i="${i}" onclick="answerPente(${i})">${txt}</div>`;
+  });
+
+  board.innerHTML = `
+    <div class="game-question">Quelle est l\u2019\u00E9quation de cette droite ?</div>
+    <div class="game-svg-container">${svg}</div>
+    <div class="game-options">${optsHTML}</div>
+    <div class="game-feedback" id="pm-fb">&nbsp;</div>
+  `;
+}
+
+function startPenteTimer(seconds) {
+  if (pmTimer) clearInterval(pmTimer);
+  let t = seconds;
+  document.getElementById('pm-time').textContent = t + 's';
+  pmTimer = setInterval(() => {
+    t--;
+    document.getElementById('pm-time').textContent = t + 's';
+    if (t <= 0) {
+      clearInterval(pmTimer);
+      handlePenteResult(false, -1, 'Temps \u00E9coul\u00E9 !');
+    }
+  }, 1000);
+}
+
+function answerPente(idx) {
+  if (!pmState || !pmState.current) return;
+  const ok = (idx === pmState.current.correct);
+  handlePenteResult(ok, idx, null);
+}
+
+function handlePenteResult(ok, chosenIdx, note) {
+  if (pmTimer) clearInterval(pmTimer);
+  const fb = document.getElementById('pm-fb');
+  document.querySelectorAll('.game-option').forEach((el, i) => {
+    el.style.pointerEvents = 'none';
+    if (i === pmState.current.correct) el.classList.add('right');
+    else if (i === chosenIdx) el.classList.add('wrong');
+  });
+  if (ok) {
+    const gain = 100 * pmState.combo;
+    pmState.score += gain;
+    pmState.combo = Math.min(pmState.combo + 1, 5);
+    fb.className = 'game-feedback ok';
+    fb.textContent = `\u2713 +${gain} pts ! Combo x${pmState.combo}`;
+  } else {
+    pmState.combo = 1;
+    fb.className = 'game-feedback ko';
+    fb.textContent = '\u2717 ' + (note || 'Mauvaise r\u00E9ponse.') + ' Combo r\u00E9initialis\u00E9.';
+  }
+  pmState.round++;
+  setTimeout(() => nextPenteRound(), 1300);
+}
+
+function endPenteMaster() {
+  if (pmTimer) clearInterval(pmTimer);
+  const board = document.getElementById('board-fonc');
+  let rank = 'D\u00C9BUTANT';
+  if (pmState.score >= 3000) rank = 'PENTE MASTER';
+  else if (pmState.score >= 1800) rank = 'EXPERT';
+  else if (pmState.score >= 1000) rank = 'CONFIRM\u00C9';
+  else if (pmState.score >= 500) rank = 'EN PROGR\u00C8S';
+
+  board.innerHTML = `
+    <div class="game-over game-over-final">
+      <h2>Partie termin\u00E9e !</h2>
+      <div class="game-final-score">${pmState.score} pts</div>
+      <div class="game-rank">Rang : ${rank}</div>
+      <p>Termin\u00E9 sur ${pmState.totalRounds} manches.</p>
+      <button class="game-btn" onclick="startPenteMaster()">&#8635; Rejouer</button>
+      <button class="game-btn coral" onclick="goHome()" style="margin-left:8px;">Accueil</button>
+    </div>
+  `;
+  document.getElementById('hud-fonc').style.display = 'none';
+}
+
+/* =====================================================
+   UTILS
+===================================================== */
+function stopAllTimers() {
+  if (tqTimer) clearInterval(tqTimer);
+  if (pmTimer) clearInterval(pmTimer);
+  tqTimer = null; pmTimer = null;
+}
+
+window.addEventListener('beforeunload', stopAllTimers);
+</script>
+
+</body>
+</html>
